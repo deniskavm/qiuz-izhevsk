@@ -5,206 +5,227 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F6F5FA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15131E" media="(prefers-color-scheme: dark)">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>Квизы Ижевска</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=Unbounded:wght@700&display=swap">
 <style>
-:root{
-  --bg:#F6F5FA; --surface:#FFFFFF; --surface-2:#EFEDF6; --line:#E1DEEC;
-  --ink:#1D1A2B; --ink-2:#5B5670; --ink-3:#8A8599;
-  --focus:#5B3FD6;
-  --rq:#D7263D; --rq-soft:#FBE3E6;
-  --sh:#B07D00; --sh-soft:#FFF1C7;
-  --wow:#B8157F; --wow-soft:#F9E0F0;
-  --sm:#6D28D9; --sm-soft:#EDE5FF;
-  --bf:#13804F; --bf-soft:#DDF3E6;
-  --t-gen:#3A6FD8; --t-mus:#C2410C; --t-kino:#7C3AED; --t-nost:#8B5E34; --t-them:#0E7490; --t-spec:#475569;
+/* ===== Цвета: светлая тема ===== */
+:root {
+  --bg: #F6F5FA; --surface: #FFFFFF; --surface-2: #EFEDF6; --line: #E1DEEC;
+  --ink: #1D1A2B; --ink-2: #5B5670; --ink-3: #8A8599;
+  --focus: #5B3FD6;
+  /* франшизы */
+  --rq: #D7263D; --rq-soft: #FBE3E6;
+  --sh: #B07D00; --sh-soft: #FFF1C7;
+  --wow: #B8157F; --wow-soft: #F9E0F0;
+  --sm: #6D28D9; --sm-soft: #EDE5FF;
+  --bf: #13804F; --bf-soft: #DDF3E6;
+  /* типы игр */
+  --t-gen: #3A6FD8; --t-mus: #C2410C; --t-kino: #7C3AED; --t-nost: #8B5E34; --t-them: #0E7490; --t-spec: #475569;
+  /* значок метки у площадки */
+  --pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E");
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --bg:#15131E; --surface:#1D1A28; --surface-2:#262233; --line:#322D43;
-    --ink:#EEEBF7; --ink-2:#B1ABC4; --ink-3:#7F7995;
-    --focus:#9D88FF;
-    --rq:#FF5A6E; --rq-soft:#3A1B24;
-    --sh:#F2C230; --sh-soft:#352C12;
-    --wow:#F062BF; --wow-soft:#3A1832;
-    --sm:#B39BFF; --sm-soft:#2C2248;
-    --bf:#4FD08F; --bf-soft:#163527;
-    --t-gen:#7FA6FF; --t-mus:#FF8A4C; --t-kino:#B79BFF; --t-nost:#D2A679; --t-them:#4FC3DC; --t-spec:#A7B3C5;
+
+/* ===== Цвета: тёмная тема =====
+   Два одинаковых блока: первый срабатывает по настройке телефона,
+   второй — по переключателю темы на claude.ai. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #15131E; --surface: #1D1A28; --surface-2: #262233; --line: #322D43;
+    --ink: #EEEBF7; --ink-2: #B1ABC4; --ink-3: #7F7995;
+    --focus: #9D88FF;
+    --rq: #FF5A6E; --rq-soft: #3A1B24;
+    --sh: #F2C230; --sh-soft: #352C12;
+    --wow: #F062BF; --wow-soft: #3A1832;
+    --sm: #B39BFF; --sm-soft: #2C2248;
+    --bf: #4FD08F; --bf-soft: #163527;
+    --t-gen: #7FA6FF; --t-mus: #FF8A4C; --t-kino: #B79BFF; --t-nost: #D2A679; --t-them: #4FC3DC; --t-spec: #A7B3C5;
   }
 }
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#15131E; --surface:#1D1A28; --surface-2:#262233; --line:#322D43;
-  --ink:#EEEBF7; --ink-2:#B1ABC4; --ink-3:#7F7995;
-  --focus:#9D88FF;
-  --rq:#FF5A6E; --rq-soft:#3A1B24;
-  --sh:#F2C230; --sh-soft:#352C12;
-  --wow:#F062BF; --wow-soft:#3A1832;
-  --sm:#B39BFF; --sm-soft:#2C2248;
-  --bf:#4FD08F; --bf-soft:#163527;
-  --t-gen:#7FA6FF; --t-mus:#FF8A4C; --t-kino:#B79BFF; --t-nost:#D2A679; --t-them:#4FC3DC; --t-spec:#A7B3C5;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #15131E; --surface: #1D1A28; --surface-2: #262233; --line: #322D43;
+  --ink: #EEEBF7; --ink-2: #B1ABC4; --ink-3: #7F7995;
+  --focus: #9D88FF;
+  --rq: #FF5A6E; --rq-soft: #3A1B24;
+  --sh: #F2C230; --sh-soft: #352C12;
+  --wow: #F062BF; --wow-soft: #3A1832;
+  --sm: #B39BFF; --sm-soft: #2C2248;
+  --bf: #4FD08F; --bf-soft: #163527;
+  --t-gen: #7FA6FF; --t-mus: #FF8A4C; --t-kino: #B79BFF; --t-nost: #D2A679; --t-them: #4FC3DC; --t-spec: #A7B3C5;
 }
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.45;padding-inline:16px;padding-block:28px 48px}
-.wrap{max-width:1080px;margin:0 auto;display:grid;gap:20px}
-header{display:grid;gap:6px}
-.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
-h1{font-family:"Unbounded","Onest",system-ui,sans-serif;font-weight:700;font-size:clamp(26px,4.4vw,40px);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
-.lead{color:var(--ink-2);margin:0;max-width:65ch}
 
-.franchises{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.fr{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;display:grid;gap:2px;font:inherit;transition:border-color .15s,background .15s}
-.fr:hover{border-color:var(--ink-3)}
-.fr[aria-pressed="false"]{opacity:.5}
-.fr .n{font-family:"Unbounded","Onest",sans-serif;font-weight:700;font-size:24px;font-variant-numeric:tabular-nums;color:var(--c)}
-.fr .nm{font-weight:600}
-.fr .sub{font-size:12.5px;color:var(--ink-3)}
-.fr[data-f="rq"]{--c:var(--rq)} .fr[data-f="sh"]{--c:var(--sh)} .fr[data-f="wow"]{--c:var(--wow)} .fr[data-f="sm"]{--c:var(--sm)} .fr[data-f="bf"]{--c:var(--bf)}
-.fr[aria-pressed="true"]{border-color:var(--c);box-shadow:inset 0 3px 0 var(--c)}
+/* ===== Основа ===== */
+html { -webkit-text-size-adjust: 100%; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding-inline: 16px; padding-block: 28px 48px; background: var(--bg); color: var(--ink); font-family: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 15px; line-height: 1.45; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.wrap { display: grid; gap: 20px; max-width: 1080px; margin: 0 auto; }
+.eyebrow { color: var(--ink-3); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 
-.filters{background:var(--surface);border:1px solid var(--line);border-radius:12px}
-.fbar{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;column-gap:6px;padding-inline:4px 16px;min-width:0;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
-.fbar .reset{justify-self:start;padding-block:8px}
-.ftoggle{appearance:none;display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:15px;padding:12px 10px;cursor:pointer;text-align:left;border-radius:10px}
-.fcount{font-size:12px;font-weight:600;background:var(--ink);color:var(--bg);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums}
-.fsum{grid-column:1 / -1;padding:0 10px 12px;margin-top:-4px;min-width:0;font-weight:400;font-size:13px;line-height:1.35;color:var(--ink-2);white-space:normal;overflow-wrap:anywhere}
-.fsum:empty{display:none}
-.filters .franchises{border-top:1px solid var(--line);padding:12px 14px}
-.chev{grid-column:4;font-size:12px;color:var(--ink-3);transition:transform .2s;padding:12px 0}
-.fbar.open .chev{transform:rotate(180deg)}
-.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border-top:1px solid var(--line);padding:12px 14px}
-html{-webkit-text-size-adjust:100%}
-[hidden]{display:none!important}
-.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.group > .lbl{font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-right:4px}
-.chip{appearance:none;font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink-2);border-radius:999px;padding:4px 10px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-.chip:hover{border-color:var(--ink-3);color:var(--ink)}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
-select,input[type="search"]{font:inherit;font-size:14px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
-input[type="search"]{min-width:0;width:190px}
-label.check{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--ink-2);cursor:pointer}
-input[type="checkbox"]{accent-color:var(--focus);width:16px;height:16px}
-.cal-wrap{position:relative}
-.cal-btn{font-variant-numeric:tabular-nums}
-.cal-btn .car{font-size:10px;opacity:.7}
-.cal-pop{position:absolute;z-index:20;top:calc(100% + 6px);left:0;width:280px;max-width:calc(100vw - 32px);background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(20,16,40,.18);padding:12px;display:grid;gap:8px}
-.cal-head{display:grid;gap:1px;font-weight:600}
-.cal-head small{font-weight:400;color:var(--ink-3);font-size:12px;text-align:center}
-.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.cal-arrow{appearance:none;font:inherit;font-size:20px;line-height:1;width:34px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;cursor:pointer}
-.cal-arrow:disabled{opacity:.3;cursor:default}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
-.cal-grid .h{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);text-align:center;padding-bottom:2px}
-.cal-grid .h.we{color:var(--rq)}
-.cal-day{appearance:none;font:inherit;border:1px solid transparent;background:var(--surface-2);color:var(--ink);border-radius:7px;padding:4px 0 3px;cursor:pointer;display:grid;justify-items:center;line-height:1.1;font-variant-numeric:tabular-nums}
-.cal-day .dn{font-size:13.5px;font-weight:600}
-.cal-day .dc{font-size:10px;color:var(--ink-3)}
-.cal-day:hover{border-color:var(--ink-3)}
-.cal-day.zero{background:transparent;color:var(--ink-3)}
-.cal-day.zero .dn{font-weight:400}
-.cal-day.today{border-color:var(--focus)}
-.cal-day.past:not([aria-pressed="true"]){opacity:.4}
-.cal-day[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cal-day[aria-pressed="true"] .dc{color:var(--bg);opacity:.75}
-.cal-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.cal-foot .hint{font-size:11.5px;color:var(--ink-3);text-align:center;line-height:1.2}
-.cal-done{appearance:none;font:inherit;font-size:13px;border:0;border-radius:7px;padding:5px 12px;background:var(--ink);color:var(--bg);cursor:pointer}
-.reset{appearance:none;border:0;background:none;color:var(--focus);font:inherit;font-size:13.5px;cursor:pointer;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
-:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+/* ===== Сворачиваемые блоки «Франшизы» и «Фильтры» ===== */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.panel-bar { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; column-gap: 6px; min-width: 0; padding-inline: 4px 16px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.panel-bar .reset { justify-self: start; padding-block: 8px; }
+.panel-title { display: inline-flex; align-items: center; gap: 8px; padding: 12px 10px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; appearance: none; }
+.panel-count { padding: 1px 8px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.panel-chev { grid-column: 4; padding: 12px 0; color: var(--ink-3); font-size: 12px; transition: transform .2s; }
+.panel-bar.open .panel-chev { transform: rotate(180deg); }
+.panel-sum { grid-column: 1 / -1; min-width: 0; margin-top: -4px; padding: 0 10px 12px; color: var(--ink-2); font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.panel-sum:empty { display: none; }
+.panel-body { border-top: 1px solid var(--line); padding: 12px 14px; }
 
-.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13.5px;color:var(--ink-2)}
-.meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+/* ===== Карточки франшиз ===== */
+.franchises { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.fr { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; appearance: none; transition: border-color .15s, background .15s; }
+.fr:hover { border-color: var(--ink-3); }
+.fr[aria-pressed="true"] { border-color: var(--c); box-shadow: inset 0 3px 0 var(--c); }
+.fr[aria-pressed="false"] { opacity: .5; }
+.fr .n { color: var(--c); font-family: "Unbounded", "Onest", sans-serif; font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fr .nm { font-weight: 600; }
+.fr .sub { color: var(--ink-3); font-size: 12.5px; }
 
-.table-box{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
-table{width:100%;border-collapse:collapse;min-width:760px}
-th,td{text-align:left;padding:10px 14px;vertical-align:top}
-thead th{position:sticky;top:0;background:var(--surface-2);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap}
-tbody tr{border-top:1px solid var(--line)}
-tbody tr.newday{border-top:2px solid var(--line)}
-tbody tr.newday:first-child, tbody tr.dayrow:first-child + tr.newday{border-top:0}
-tbody tr:hover{background:var(--surface-2)}
-tr.dayrow{display:none}
-tbody tr.past td{opacity:.5}
-.tag.done{border-color:transparent;background:var(--surface-2)}
-.wd.today{color:var(--focus);font-weight:600}
-.linkbtn{appearance:none;border:0;background:none;font:inherit;color:var(--focus);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
-td.date{white-space:nowrap;font-variant-numeric:tabular-nums;width:1%}
-.d{font-weight:700;font-size:16px}
-.wd{color:var(--ink-3);font-size:13px;margin-left:4px}
-.wd.we{color:var(--rq)}
-.tm{display:block;color:var(--ink-2);font-size:13px}
-tr.repeat .d, tr.repeat .wd{visibility:hidden}
-.fb{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap;color:var(--c);background:var(--cs)}
-.fb.rq{--c:var(--rq);--cs:var(--rq-soft)} .fb.sh{--c:var(--sh);--cs:var(--sh-soft)} .fb.wow{--c:var(--wow);--cs:var(--wow-soft)} .fb.sm{--c:var(--sm);--cs:var(--sm-soft)} .fb.bf{--c:var(--bf);--cs:var(--bf-soft)}
-td.game .t{font-weight:600}
-td.game .s{color:var(--ink-2);font-size:13.5px}
-.tags{display:inline-flex;gap:4px;margin-left:6px;vertical-align:1px}
-.tag{font-size:11px;font-weight:600;letter-spacing:.02em;border:1px solid var(--line);color:var(--ink-2);padding:0 6px;border-radius:4px;white-space:nowrap}
-td.venue{white-space:nowrap}
-.type{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;font-size:13.5px}
-.empty{padding:28px 14px;text-align:center;color:var(--ink-2)}
+/* ===== Фильтры ===== */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.group > .lbl { margin-right: 4px; color: var(--ink-3); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink-2); font: inherit; font-size: 13px; cursor: pointer; appearance: none; }
+.chip:hover { border-color: var(--ink-3); color: var(--ink); }
+.chip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+select, input[type="search"] { padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--ink); font: inherit; font-size: 14px; }
+input[type="search"] { width: 190px; min-width: 0; }
+.reset, .linkbtn { padding: 4px 2px; border: 0; background: none; color: var(--focus); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; appearance: none; }
+.reset { font-size: 13.5px; }
+.linkbtn { padding: 0; }
 
-.foot{font-size:12.5px;color:var(--ink-3);display:grid;gap:4px}
-.foot a{color:var(--ink-2)}
+/* ===== Календарь ===== */
+.cal-wrap { position: relative; }
+.cal-btn { font-variant-numeric: tabular-nums; }
+.cal-btn .car { font-size: 10px; opacity: .7; }
+.cal-pop { position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; display: grid; gap: 8px; width: 280px; max-width: calc(100vw - 32px); padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 10px 30px rgba(20, 16, 40, .18); }
+.cal-head { display: grid; gap: 1px; font-weight: 600; }
+.cal-head small { color: var(--ink-3); font-size: 12px; font-weight: 400; text-align: center; }
+.cal-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cal-arrow { width: 34px; height: 30px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; appearance: none; }
+.cal-arrow:disabled { opacity: .3; cursor: default; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.cal-grid .h { padding-bottom: 2px; color: var(--ink-3); font-size: 11px; letter-spacing: .04em; text-align: center; text-transform: uppercase; }
+.cal-grid .h.we { color: var(--rq); }
+.cal-day { display: grid; justify-items: center; padding: 4px 0 3px; border: 1px solid transparent; border-radius: 7px; background: var(--surface-2); color: var(--ink); font: inherit; line-height: 1.1; font-variant-numeric: tabular-nums; cursor: pointer; appearance: none; }
+.cal-day:hover { border-color: var(--ink-3); }
+.cal-day .dn { font-size: 13.5px; font-weight: 600; }
+.cal-day .dc { color: var(--ink-3); font-size: 10px; }
+.cal-day.zero { background: transparent; color: var(--ink-3); }
+.cal-day.zero .dn { font-weight: 400; }
+.cal-day.today { border-color: var(--focus); }
+.cal-day.past:not([aria-pressed="true"]) { opacity: .4; }
+.cal-day[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.cal-day[aria-pressed="true"] .dc { color: var(--bg); opacity: .75; }
+.cal-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cal-foot .hint { color: var(--ink-3); font-size: 11.5px; line-height: 1.2; text-align: center; }
+.cal-done { padding: 5px 12px; border: 0; border-radius: 7px; background: var(--ink); color: var(--bg); font: inherit; font-size: 13px; cursor: pointer; appearance: none; }
 
-@media (max-width:860px){
-  .franchises{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* ===== Счётчик над списком ===== */
+.meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--ink-2); font-size: 13.5px; }
+.meta b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* ===== Таблица игр ===== */
+.table-box { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { width: 100%; min-width: 760px; border-collapse: collapse; }
+th, td { padding: 10px 14px; text-align: left; vertical-align: top; }
+thead th { position: sticky; top: 0; border-bottom: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+tbody tr { border-top: 1px solid var(--line); }
+tbody tr:hover { background: var(--surface-2); }
+tbody tr.newday { border-top: 2px solid var(--line); }
+tbody tr.dayrow:first-child + tr.newday { border-top: 0; }
+tbody tr.past td { opacity: .5; }
+tr.dayrow { display: none; }
+tr.repeat .d, tr.repeat .wd { visibility: hidden; }
+td.date { width: 1%; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.d { font-size: 16px; font-weight: 700; }
+.wd { margin-left: 4px; color: var(--ink-3); font-size: 13px; }
+.wd.we { color: var(--rq); }
+.wd.today { color: var(--focus); font-weight: 600; }
+.tm { display: block; color: var(--ink-2); font-size: 13px; }
+.fb { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--cs); color: var(--c); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.fr[data-f="rq"], .fb.rq { --c: var(--rq); --cs: var(--rq-soft); }
+.fr[data-f="sh"], .fb.sh { --c: var(--sh); --cs: var(--sh-soft); }
+.fr[data-f="wow"], .fb.wow { --c: var(--wow); --cs: var(--wow-soft); }
+.fr[data-f="sm"], .fb.sm { --c: var(--sm); --cs: var(--sm-soft); }
+.fr[data-f="bf"], .fb.bf { --c: var(--bf); --cs: var(--bf-soft); }
+td.game .t { font-weight: 600; }
+td.game .s { color: var(--ink-2); font-size: 13.5px; }
+.tags { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: 1px; }
+.tag { padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink-2); font-size: 11px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+.tag.done { border-color: transparent; background: var(--surface-2); }
+td.venue { white-space: nowrap; }
+.type { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; white-space: nowrap; }
+.empty { padding: 28px 14px; color: var(--ink-2); text-align: center; }
+
+/* ===== Подвал ===== */
+.foot { display: grid; gap: 4px; color: var(--ink-3); font-size: 12.5px; }
+
+/* ===== Планшет ===== */
+@media (max-width: 860px) {
+  .franchises { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width:640px){
-  body{padding-block:16px 32px;font-size:15px}
-  .wrap{gap:14px}
-  h1{font-size:26px}
-  .lead{font-size:14px}
-  .lead .desk{display:none}
-  .franchises{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .fr{grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:10px 12px}
-  .fr .n{font-size:20px}
-  .fr .sub{display:none}
-  .controls{gap:14px}
-  .group{width:100%}
-  .group > .lbl{width:100%;margin:0}
-  select,input[type="search"]{font-size:16px;width:100%;padding:9px 12px}
-  .chip{font-size:14px;padding:6px 12px}
-  .cal-btn{flex:1;justify-content:space-between}
-  label.check{font-size:15px}
 
-  .table-box{overflow:visible;background:none;border:0;border-radius:0}
-  table{min-width:0;display:block}
-  thead{display:none}
-  tbody{display:grid;gap:8px}
-  tbody tr, tbody tr.newday{display:grid;grid-template-columns:54px auto minmax(0,1fr);column-gap:10px;row-gap:6px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
-  tbody tr:hover{background:var(--surface)}
-  td{padding:0}
-  td.date{grid-column:1;grid-row:1 / span 3;align-self:start;width:auto;white-space:normal}
-  td.date .tm{font-size:16px;font-weight:700;color:var(--ink);line-height:1.35}
-  td.date .d{font-size:13px;display:block}
-  td.date .wd{margin:0;font-size:12px}
-  table.bydate td.date .d, table.bydate td.date .wd{display:none}
-  td.game{grid-column:2 / 4;grid-row:1}
-  td.game .t{font-size:16px}
-  td.game .s{font-size:14px}
-  .tags{display:inline-flex;flex-wrap:wrap;margin-left:4px}
-  td.frc{grid-column:2;grid-row:2}
-  td.typec{grid-column:3;grid-row:2}
-  td.venue{grid-column:2 / 4;grid-row:3;white-space:normal;color:var(--ink-2);font-size:14px}
-  td.venue::before{content:"";display:inline-block;width:12px;height:13px;margin-right:5px;vertical-align:-1px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat}
-  tr.dayrow, tbody tr.dayrow{display:block;position:sticky;top:env(safe-area-inset-top, 0px);z-index:2;background:var(--bg);border:0;border-radius:0;padding:10px 2px 4px}
-  tr.dayrow td{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:16px}
-  tr.dayrow td{gap:10px}
-  tr.dayrow td span{font-weight:400;font-size:13px;color:var(--ink-3);white-space:nowrap;flex:none}
-  tr.dayrow td.we{color:var(--rq)}
-  tr.dayrow td.today{color:var(--focus)}
-  tbody tr.past{opacity:.55}
-  tbody tr.past td{opacity:1}
-  .empty{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+/* ===== Телефон: таблица превращается в карточки по дням ===== */
+@media (max-width: 640px) {
+  body { padding-block: 16px 32px; }
+  .wrap { gap: 14px; }
+
+  .franchises { gap: 8px; }
+  .fr { grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; padding: 10px 12px; }
+  .fr .n { font-size: 20px; }
+  .fr .sub { display: none; }
+
+  .controls { gap: 14px; }
+  .group { width: 100%; }
+  .group > .lbl { width: 100%; margin: 0; }
+  .chip { padding: 6px 12px; font-size: 14px; }
+  select, input[type="search"] { width: 100%; padding: 9px 12px; font-size: 16px; }
+  .cal-btn { flex: 1; justify-content: space-between; }
+  .cal-pop { position: fixed; top: auto; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: 16px; width: auto; max-width: none; }
+
+  .table-box { overflow: visible; border: 0; border-radius: 0; background: none; }
+  table { display: block; min-width: 0; }
+  thead { display: none; }
+  tbody { display: grid; gap: 8px; }
+  tbody tr, tbody tr.newday { display: grid; grid-template-columns: 54px auto minmax(0, 1fr); align-items: center; gap: 6px 10px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  tbody tr:hover { background: var(--surface); }
+  tbody tr.past { opacity: .55; }
+  tbody tr.past td { opacity: 1; }
+  td { padding: 0; }
+  td.date { grid-column: 1; grid-row: 1 / span 3; align-self: start; width: auto; white-space: normal; }
+  td.date .d, td.date .wd { display: none; }
+  td.date .tm { color: var(--ink); font-size: 16px; font-weight: 700; line-height: 1.35; }
+  td.game { grid-column: 2 / 4; grid-row: 1; }
+  td.game .t { font-size: 16px; }
+  td.game .s { font-size: 14px; }
+  .tags { flex-wrap: wrap; margin-left: 4px; }
+  td.frc { grid-column: 2; grid-row: 2; }
+  td.typec { grid-column: 3; grid-row: 2; }
+  td.venue { grid-column: 2 / 4; grid-row: 3; color: var(--ink-2); font-size: 14px; white-space: normal; }
+  td.venue::before { content: ""; display: inline-block; width: 12px; height: 13px; margin-right: 5px; vertical-align: -1px; background: currentColor; -webkit-mask: var(--pin) center / contain no-repeat; mask: var(--pin) center / contain no-repeat; }
+
+  tbody tr.dayrow { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; display: block; padding: 10px 2px 4px; border: 0; border-radius: 0; background: var(--bg); }
+  tr.dayrow td { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 16px; font-weight: 700; }
+  tr.dayrow td.we { color: var(--rq); }
+  tr.dayrow td.today { color: var(--focus); }
+  tr.dayrow td span { flex: none; color: var(--ink-3); font-size: 13px; font-weight: 400; white-space: nowrap; }
+
+  .empty { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 }
-@media (max-width:640px){.cal-pop{position:fixed;left:16px;right:16px;top:auto;bottom:calc(16px + env(safe-area-inset-bottom, 0px));width:auto;max-width:none}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
 </style>
 </head>
 <body>
@@ -213,56 +234,58 @@ td.venue{white-space:nowrap}
     <div class="eyebrow" id="eyebrow">Ижевск</div>
   </header>
 
-  <div class="filters">
-  <div class="fbar" id="frBar">
-    <button class="ftoggle" id="frToggle" type="button" aria-expanded="true" aria-controls="frBox">Франшизы</button>
-    <button class="reset" id="frReset" type="button" hidden>Сбросить</button>
-    <span class="chev" aria-hidden="true">▼</span>
-    <span class="fsum" id="frSum"></span>
-  </div>
-  <div class="franchises" id="frBox"></div>
-  </div>
+  <section class="panel">
+    <div class="panel-bar" id="frBar">
+      <button class="panel-title" id="frToggle" type="button" aria-expanded="true" aria-controls="frBox">Франшизы</button>
+      <button class="reset" id="frReset" type="button" hidden>Сбросить</button>
+      <span class="panel-chev" aria-hidden="true">▼</span>
+      <span class="panel-sum" id="frSum"></span>
+    </div>
+    <div class="panel-body franchises" id="frBox"></div>
+  </section>
 
-  <div class="filters">
-  <div class="fbar" id="fbar">
-    <button class="ftoggle" id="fToggle" type="button" aria-expanded="true" aria-controls="controls">Фильтры <span class="fcount" id="fCount" hidden></span></button>
-    <button class="reset" id="reset2" type="button" hidden>Сбросить</button>
-    <span class="chev" aria-hidden="true">▼</span>
-    <span class="fsum" id="fSum"></span>
-  </div>
-  <div class="controls" id="controls">
-    <div class="group" id="typeBox"><span class="lbl">Тип</span></div>
-    <div class="group cal-wrap">
-      <span class="lbl">Дата</span>
-      <button class="chip cal-btn" id="calBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="calPop"><span id="calLabel">Все даты</span><span class="car">▼</span></button>
-      <button class="chip" id="weekBtn" type="button" aria-pressed="false">Эта неделя</button>
-      <button class="chip" id="pastBtn" type="button" aria-pressed="false">Показать прошедшие</button>
-      <div class="cal-pop" id="calPop" hidden>
-        <div class="cal-head">
-          <div class="cal-nav">
-            <button type="button" class="cal-arrow" id="calPrev" aria-label="Предыдущий месяц">‹</button>
-            <span id="calTitle">Октябрь 2026</span>
-            <button type="button" class="cal-arrow" id="calNext" aria-label="Следующий месяц">›</button>
+  <section class="panel">
+    <div class="panel-bar" id="fBar">
+      <button class="panel-title" id="fToggle" type="button" aria-expanded="true" aria-controls="controls">Фильтры <span class="panel-count" id="fCount" hidden></span></button>
+      <button class="reset" id="fReset" type="button" hidden>Сбросить</button>
+      <span class="panel-chev" aria-hidden="true">▼</span>
+      <span class="panel-sum" id="fSum"></span>
+    </div>
+    <div class="panel-body controls" id="controls">
+      <div class="group" id="typeBox"><span class="lbl">Тип</span></div>
+      <div class="group cal-wrap">
+        <span class="lbl">Дата</span>
+        <button class="chip cal-btn" id="calBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="calPop"><span id="calLabel">Все даты</span><span class="car">▼</span></button>
+        <button class="chip" id="weekBtn" type="button" aria-pressed="false">Эта неделя</button>
+        <button class="chip" id="pastBtn" type="button" aria-pressed="false">Показать прошедшие</button>
+        <div class="cal-pop" id="calPop" hidden>
+          <div class="cal-head">
+            <div class="cal-nav">
+              <button class="cal-arrow" id="calPrev" type="button" aria-label="Предыдущий месяц">‹</button>
+              <span id="calTitle"></span>
+              <button class="cal-arrow" id="calNext" type="button" aria-label="Следующий месяц">›</button>
+            </div>
+            <small>число — игр в этот день</small>
           </div>
-          <small>число — игр в этот день</small>
-        </div>
-        <div class="cal-grid" id="calGrid"></div>
-        <div class="cal-foot">
-          <button class="reset" id="calClear" type="button">Сбросить</button>
-          <span class="hint">можно выбрать несколько</span>
-          <button class="cal-done" id="calDone" type="button">Готово</button>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-foot">
+            <button class="reset" id="calClear" type="button">Сбросить</button>
+            <span class="hint">можно выбрать несколько</span>
+            <button class="cal-done" id="calDone" type="button">Готово</button>
+          </div>
         </div>
       </div>
+      <div class="group" id="wdBox"><span class="lbl">День недели</span></div>
+      <div class="group">
+        <span class="lbl">Где</span>
+        <select id="venue" aria-label="Площадка"><option value="">Все площадки</option></select>
+      </div>
+      <div class="group">
+        <input type="search" id="q" placeholder="Поиск по названию" aria-label="Поиск по названию">
+      </div>
+      <button class="reset" id="resetAll" type="button">Сбросить фильтры</button>
     </div>
-    <div class="group" id="wdBox"><span class="lbl">День недели</span></div>
-    <div class="group">
-      <span class="lbl">Где</span>
-      <select id="venue" aria-label="Площадка"><option value="">Все площадки</option></select>
-    </div>
-    <div class="group search"><input type="search" id="q" placeholder="Поиск по названию" aria-label="Поиск по названию"></div>
-    <button class="reset" id="reset" type="button">Сбросить фильтры</button>
-  </div>
-  </div>
+  </section>
 
   <div class="meta">
     <span>Показано <b id="shown">0</b> из <b id="total">0</b> игр<span id="pastInfo"></span></span>
@@ -270,486 +293,640 @@ td.venue{white-space:nowrap}
   </div>
 
   <div class="table-box">
-    <table id="tbl">
+    <table>
       <thead>
-        <tr>
-          <th>Дата</th>
-          <th>Франшиза</th>
-          <th>Игра</th>
-          <th>Где</th>
-          <th>Тип</th>
-        </tr>
+        <tr><th>Дата</th><th>Франшиза</th><th>Игра</th><th>Где</th><th>Тип</th></tr>
       </thead>
       <tbody id="rows"></tbody>
     </table>
     <div class="empty" id="empty" hidden></div>
   </div>
 
-  <div class="foot">
+  <footer class="foot">
     <span>Данные перенесены с афиш франшиз. Перед походом сверяйте время и место на сайтах и в группах франшиз.</span>
     <span>Прошедшие игры скрываются через 2,5 часа после начала. Чтобы увидеть их, нажмите «Показать прошедшие» или выберите прошедшую дату в календаре.</span>
-  </div>
+  </footer>
 </div>
 
 <script>
-const FR = {
-  rq:  {name:"Ре-квиз-ит",  sub:"Четверги, Мята Lounge"},
-  sh:  {name:"Шейкер квиз", sub:"Почти каждый день, 8 площадок"},
-  wow: {name:"ВАУ квиз",    sub:""},
-  sm:  {name:"Смузи",       sub:""},
-  bf:  {name:"Брейнфест",   sub:""}
-};
-const TYPES = {
-  gen: {name:"Общая",          c:"--t-gen"},
-  mus: {name:"Музыкальная",    c:"--t-mus"},
-  kino:{name:"Кино и ТВ",      c:"--t-kino"},
-  nost:{name:"Ностальгия",     c:"--t-nost"},
-  them:{name:"Тематическая",   c:"--t-them"},
-  spec:{name:"Особый формат",  c:"--t-spec"}
-};
-const WD = ["вс","пн","вт","ср","чт","пт","сб"];
-const WD_FULL = ["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
+// ===== Справочники =====
 
+// Франшизы в порядке показа
+const FR = {
+  rq: "Ре-квиз-ит",
+  sh: "Шейкер квиз",
+  wow: "ВАУ квиз",
+  sm: "Смузи",
+  bf: "Брейнфест",
+};
+const FR_KEYS = Object.keys(FR);
+
+// Типы игр и пометка «Чемпионат» (она не тип, а отметка поверх типа)
+const TYPES = {
+  gen: { name: "Общая", color: "--t-gen" },
+  mus: { name: "Музыкальная", color: "--t-mus" },
+  kino: { name: "Кино и ТВ", color: "--t-kino" },
+  nost: { name: "Ностальгия", color: "--t-nost" },
+  them: { name: "Тематическая", color: "--t-them" },
+  spec: { name: "Особый формат", color: "--t-spec" },
+};
+const CHAMP = { name: "Чемпионат", color: "--sh" };
+
+const WD = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"];
+const WD_FULL = ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"];
+const WD_ORDER = [1, 2, 3, 4, 5, 6, 0];
+const MON_NOM = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
+const MON_GEN = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+const MON_SHORT = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+
+const GAME_MS = 150 * 60 * 1000; // игра идёт около 2,5 часов
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// ===== Расписание =====
 // [дата, время, франшиза, название, уточнение, площадка, тип]
 const RAW = [
- // ВАУ квиз — ноябрь
- ["2026-11-30","19:30","wow","Обо всём","Лига городов. Финал","Юпитер 5","gen"],
- // Шейкер квиз — ноябрь
- ["2026-11-30","19:30","sh","#ОбоВсём","Лото. Лайт","Паб «Пинта»","gen"],
- // ВАУ квиз — декабрь
- ["2026-12-01","19:30","wow","Обо всём","Проще некуда","Юпитер 5","gen"],
- ["2026-12-02","19:30","wow","Кино, музыка, сериалы","100 вопросов","Юпитер 5","kino"],
- ["2026-12-03","19:30","wow","Обо всём","Включай мозги","Имени Койкого","gen"],
- ["2026-12-04","19:00","wow","Угадай мелодию","2010–2026. Микс","НиСплетни","mus"],
- ["2026-12-05","16:00","wow","Угадай мелодию","100 русских хитов 00-х и 10-х","Harat's Pub","mus"],
- ["2026-12-06","18:00","wow","Угадай мелодию","Русские хиты. Музыкальная рулетка","Юпитер 5","mus"],
- ["2026-12-07","19:30","wow","Обо всём","100 вопросов","Юпитер 5","gen"],
- ["2026-12-08","19:30","wow","Назад в СССР","Угадайка","Юпитер 5","nost"],
- ["2026-12-09","19:30","wow","Кино, музыка, сериалы","100 вопросов","Юпитер 5","kino"],
- ["2026-12-10","19:30","wow","Обо всём","Просто и логично","Паб «Пинта»","gen"],
- ["2026-12-11","19:00","wow","Угадай мелодию","Русские припевы","Манго Бум","mus"],
- ["2026-12-12","16:00","wow","Угадай мелодию","Русские хиты 00-х","НиСплетни","mus"],
- ["2026-12-13","15:30","wow","Кино, музыка, мультфильмы, сериалы","Проще некуда","Паб «Пинта»","kino"],
- ["2026-12-13","19:00","wow","Угадай мелодию","120 русских суперхитов","Паб «Пинта»","mus"],
- ["2026-12-14","19:30","wow","Обо всём","100 вопросов","Юпитер 5","gen"],
- ["2026-12-15","19:30","wow","Властелин колец","Только фильмы","Юпитер 5","kino"],
- ["2026-12-15","19:30","wow","ВАУ Детектив","Новогодний","Паб «Пинта»","spec"],
- ["2026-12-16","19:30","wow","Кино, музыка, мультфильмы, сериалы","Проще некуда","Юпитер 5","kino"],
- ["2026-12-17","19:30","wow","Обо всём","Проще некуда","Паб «Пинта»","gen"],
- ["2026-12-19","16:00","wow","Угадай мелодию","100 хитов. Микс. Проще некуда","Harat's Pub","mus"],
- ["2026-12-20","18:00","wow","Угадай мелодию","100 русских хитов","Юпитер 5","mus"],
- ["2026-12-21","19:30","wow","Обо всём","100 вопросов","Юпитер 5","gen"],
- ["2026-12-22","19:30","wow","Обо всём","Проще некуда. Повтор игры от 17.12","Юпитер 5","gen"],
- ["2026-12-22","19:30","wow","Кино и музыка 90-х и 00-х","С новогодним туром","Паб «Пинта»","nost"],
- ["2026-12-23","19:30","wow","Кино, музыка, мультфильмы, сериалы","Проще некуда","Паб «Пинта»","kino"],
- ["2026-12-24","19:30","wow","Новогодний квест-квиз","","Паб «Пинта»","spec"],
- ["2026-12-27","15:30","wow","Обо всём","Семейный","Паб «Пинта»","gen"],
- ["2026-12-27","19:00","wow","Угадай мелодию","Русские хиты. Суперлёгкая","Паб «Пинта»","mus"],
- ["2026-12-28","19:30","wow","Обо всём","В картинках","Паб «Пинта»","gen"],
- ["2026-12-29","19:30","wow","Угадай мелодию","ВАУ-караоке. Русское","Манго Бум","mus"],
- ["2026-12-29","19:30","wow","Кино и музыка СССР","Проще некуда","Юпитер 5","nost"],
- ["2026-12-30","19:30","wow","Угадай мелодию","Русские хиты. Проще некуда","Юпитер 5","mus"],
- // Шейкер квиз — декабрь
- ["2026-12-01","19:30","sh","Открытие сезона","#ОбоВсём","Паб «Пинта»","gen"],
- ["2026-12-02","19:30","sh","#ОбоВсём","","Мята Lounge","gen"],
- ["2026-12-02","19:30","sh","18+","","Harat's Pub","them"],
- ["2026-12-03","19:30","sh","Угадай мелодию","Рок","НиСплетни","mus"],
- ["2026-12-04","19:00","sh","Кино, сериалы и музыка","Лайт. 100 вопросов","Терминал F","kino"],
- ["2026-12-05","16:00","sh","Чисто попеть","Русское","Мята Lounge","mus"],
- ["2026-12-06","16:00","sh","Киномарафон","100 вопросов","Мята Lounge","kino"],
- ["2026-12-06","19:00","sh","Музыкальный марафон","","Мята Lounge","mus"],
- ["2026-12-07","19:30","sh","#ОбоВсём","Суперлайт. 100 вопросов","Паб «Пинта»","gen"],
- ["2026-12-08","19:30","sh","#ОбоВсём","Лайт","Мята Lounge","gen"],
- ["2026-12-08","19:30","sh","Литература","","Имени Койкого","them"],
- ["2026-12-09","19:30","sh","Угадай мелодию","Зарубежная музыка. Лайт","Harat's Pub","mus"],
- ["2026-12-09","19:30","sh","#ОбоВсём","Лайт","Мята Lounge","gen"],
- ["2026-12-10","19:30","sh","Видеоигры","Саундтреки. 100 вопросов","НиСплетни","them"],
- ["2026-12-11","19:00","sh","Кино, мультфильмы, сериалы","Лайт. 100 вопросов","Терминал F","kino"],
- ["2026-12-11","19:00","sh","Караоке-квиз","Русские хиты","НиСплетни","mus"],
- ["2026-12-12","16:00","sh","Музыкальное лото","Лайт","Harat's Pub","mus"],
- ["2026-12-13","16:00","sh","#ОбоВсём","Суперлайт. 100 вопросов","Мята Lounge","gen"],
- ["2026-12-13","17:00","sh","Мультфильмы","Лайт. 100 вопросов","Имени Койкого","kino"],
- ["2026-12-13","19:00","sh","Чисто попеть","90-е и 00-е. Русское","Мята Lounge","mus"],
- ["2026-12-14","19:30","sh","Финал осеннего сезона 2026","#ОбоВсём","Паб «Пинта»","gen"],
- ["2026-12-14","19:30","sh","Голодные игры","5 фильмов","Мята Lounge","kino"],
- ["2026-12-15","19:30","sh","География и путешествия","","Мята Lounge","them"],
- ["2026-12-15","19:30","sh","#ОбоВсём","Суперлайт. 100 вопросов","Имени Койкого","gen"],
- ["2026-12-16","19:30","sh","Аниме","Угадайка. 100 вопросов","Harat's Pub","kino"],
- ["2026-12-16","19:30","sh","#ОбоВсём","","Мята Lounge","gen"],
- ["2026-12-17","19:30","sh","Чисто на логику","","Терминал F","gen"],
- ["2026-12-18","19:00","sh","Чисто попеть","Русское. С новогодним туром","Терминал F","mus"],
- ["2026-12-19","17:00","sh","#ОбоВсём","Лото. Лайт","Терминал F","gen"],
- ["2026-12-20","16:00","sh","Кино, мультфильмы, сериалы","Лайт. С новогодним туром","Паб «Пинта»","kino"],
- ["2026-12-20","19:00","sh","Музыка","150 хитов. С новогодним туром","Паб «Пинта»","mus"],
- ["2026-12-21","19:30","sh","#ОбоВсём","Новогодний. Суперлайт. 100 вопросов","Паб «Пинта»","gen"],
- ["2026-12-22","19:30","sh","#ОбоВсём","Зимний. Лайт","Терминал F","gen"],
- ["2026-12-23","19:30","sh","#ОбоВсём","Зимний. Лайт","Терминал F","gen"],
- ["2026-12-24","19:30","sh","Советские фильмы","С новогодним туром","Терминал F","nost"],
- ["2026-12-25","19:00","sh","Чисто попеть","С новогодним туром","Терминал F","mus"],
- ["2026-12-26","16:00","sh","Гарри Поттер","Новогодний. Фильмы и книги","Терминал F","kino"],
- ["2026-12-26","19:00","sh","Чисто попеть","С новогодним туром","Мята Lounge","mus"],
- ["2026-12-27","16:00","sh","Телеквиз","Новогодний. Лайт","Терминал F","kino"],
- ["2026-12-27","19:00","sh","Музыкальное лото","","Терминал F","mus"],
- ["2026-12-28","19:00","sh","#ОбоВсём","Новогодний","Терминал F","gen"],
- ["2026-12-28","19:30","sh","Музыка","150 русских хитов. С новогодним туром","Harat's Pub","mus"],
- ["2026-12-29","19:00","sh","Телеквиз","Новогодний. Лайт","Терминал F","kino"],
- ["2026-12-29","19:30","sh","#ОбоВсём","Новогодний","Harat's Pub","gen"],
- ["2026-12-30","19:00","sh","Музыка","150 русских хитов. С новогодним туром","Имени Койкого","mus"],
- ["2026-12-30","19:00","sh","#ОбоВсём","Новогодний","Терминал F","gen"],
- // Смузи — декабрь
- ["2026-12-01","19:30","sm","Угадай аниме","Лайт","Свобода Бар","kino"],
- ["2026-12-03","19:30","sm","Угадай мелодию","Крафт. Музыкальный чемпионат","Свобода Бар","mus"],
- ["2026-12-04","19:00","sm","Угадай мелодию","155 русских хитов","Гастропарк «МЫ»","mus"],
- ["2026-12-05","16:00","sm","Медиа-микс","Лайт","Свобода Бар","kino"],
- ["2026-12-05","19:00","sm","Угадай мелодию","Только русские хиты","Свобода Бар","mus"],
- ["2026-12-06","13:00","sm","Гарри Поттер и Дары смерти","Часть 2","Свобода Бар","kino"],
- ["2026-12-06","16:00","sm","Обо всём","Лайт","Свобода Бар","gen"],
- ["2026-12-06","19:00","sm","Караоке-квиз","Только припевы","Свобода Бар","mus"],
- ["2026-12-08","19:30","sm","Угадай мелодию","С картинками","Свобода Бар","mus"],
- ["2026-12-09","19:30","sm","Угадай мелодию","Русская музыка XXI века. Музыкальный чемпионат","Свобода Бар","mus"],
- ["2026-12-10","19:30","sm","Музыкальный микс","Русские хиты","Свобода Бар","mus"],
- ["2026-12-11","19:00","sm","Угадай мелодию","Русские хиты 2000-х и 2010-х","Гастропарк «МЫ»","mus"],
- ["2026-12-12","16:00","sm","Обо всём","","Свобода Бар","gen"],
- ["2026-12-12","19:00","sm","Угадай мелодию","Русские хиты 2016–2026","Свобода Бар","mus"],
- ["2026-12-13","13:00","sm","Литература","","Свобода Бар","them"],
- ["2026-12-13","16:00","sm","Музыкальный марафон","Лайт. 155 русских хитов за 2 часа","Свобода Бар","mus"],
- ["2026-12-13","16:00","sm","Футбол","Угадайка. Лайт","Harat's Pub","them"],
- ["2026-12-13","19:00","sm","Музыка СССР","","Свобода Бар","nost"],
- ["2026-12-13","19:00","sm","Русский рок","Только музыка","Harat's Pub","mus"],
- ["2026-12-15","19:30","sm","Сумерки. Сага","Сумерки. Чемпионат","Свобода Бар","kino"],
- ["2026-12-16","19:30","sm","Угадай мелодию","Хиты 80-х и 90-х. Музыкальный чемпионат","Свобода Бар","mus"],
- ["2026-12-17","19:30","sm","Танцуем и поём","Русские хиты 2000–2026","Свобода Бар","mus"],
- ["2026-12-18","19:00","sm","Новогодняя солянка","","Свобода Бар","gen"],
- ["2026-12-19","14:00","sm","Культовые сериалы","","Свобода Бар","kino"],
- ["2026-12-19","18:00","sm","Новогодняя солянка","","Свобода Бар","gen"],
- ["2026-12-20","13:00","sm","Мультфильмы","Новогодний квиз","Свобода Бар","kino"],
- ["2026-12-20","16:00","sm","Советские фильмы","Новогодний. Лайт","Свобода Бар","nost"],
- ["2026-12-20","19:00","sm","Обо всём","Раздатки","Свобода Бар","gen"],
- ["2026-12-22","19:30","sm","Новогодний медиа-микс","Лайт","Свобода Бар","kino"],
- ["2026-12-23","19:30","sm","Мега-пати","155 русских супер-хитов. С новогодним туром","Harat's Pub","mus"],
- ["2026-12-23","19:30","sm","Угадай мелодию","Риск. Русское. Музыкальный чемпионат","Свобода Бар","mus"],
- ["2026-12-24","19:30","sm","Музыкальное лото","Русское","Свобода Бар","mus"],
- ["2026-12-25","19:00","sm","Новогодняя солянка","","Свобода Бар","gen"],
- ["2026-12-26","14:00","sm","Карнавальная ночь","","Свобода Бар","kino"],
- ["2026-12-26","18:00","sm","Новогодняя солянка","","Свобода Бар","gen"],
- ["2026-12-27","13:00","sm","Один дома","","Свобода Бар","kino"],
- ["2026-12-27","16:00","sm","Гарри Поттер","Фильмы. С новогодним туром","Свобода Бар","kino"],
- ["2026-12-27","19:00","sm","Караоке-квиз","Новогодний. Лайт","Свобода Бар","mus"],
- ["2026-12-28","19:30","sm","Ирония судьбы, или С лёгким паром!","","Свобода Бар","kino"],
- ["2026-12-29","19:30","sm","Обо всём","Новогодний. Лайт","Свобода Бар","gen"],
- ["2026-12-30","19:00","sm","Угадай мелодию","Новогодний. Лайт","Свобода Бар","mus"],
- ["2026-12-30","19:00","sm","Русский рок","Новогодний. Лайт","Harat's Pub","mus"],
- // Ре-квиз-ит — декабрь
- ["2026-12-03","19:30","rq","Классика","","Мята Lounge","gen"],
- ["2026-12-07","19:30","rq","Кинотоп","","Мята Lounge","kino"],
- ["2026-12-10","19:30","rq","Телешоу","","Мята Lounge","kino"],
- ["2026-12-17","19:30","rq","Поп-культ","Нулевые","Мята Lounge","nost"],
- // Брейнфест
- ["2026-12-02","19:30","bf","Спорт","Брейнфест #361","Паб «Пинта»","them"],
- ["2026-12-09","19:30","bf","Классика","Брейнфест #362","Паб «Пинта»","gen"],
- ["2026-12-16","19:30","bf","Новогодний Калейдоскоп","Брейнфест","Паб «Пинта»","gen"]
+  // Ре-квиз-ит
+  ["2026-12-03", "19:30", "rq", "Классика", "", "Мята Lounge", "gen"],
+  ["2026-12-07", "19:30", "rq", "Кинотоп", "", "Мята Lounge", "kino"],
+  ["2026-12-10", "19:30", "rq", "Телешоу", "", "Мята Lounge", "kino"],
+  ["2026-12-17", "19:30", "rq", "Поп-культ", "Нулевые", "Мята Lounge", "nost"],
+  // Шейкер квиз
+  ["2026-11-30", "19:30", "sh", "#ОбоВсём", "Лото. Лайт", "Паб «Пинта»", "gen"],
+  ["2026-12-01", "19:30", "sh", "Открытие сезона", "#ОбоВсём", "Паб «Пинта»", "gen"],
+  ["2026-12-02", "19:30", "sh", "#ОбоВсём", "", "Мята Lounge", "gen"],
+  ["2026-12-02", "19:30", "sh", "18+", "", "Harat's Pub", "them"],
+  ["2026-12-03", "19:30", "sh", "Угадай мелодию", "Рок", "НиСплетни", "mus"],
+  ["2026-12-04", "19:00", "sh", "Кино, сериалы и музыка", "Лайт. 100 вопросов", "Терминал F", "kino"],
+  ["2026-12-05", "16:00", "sh", "Чисто попеть", "Русское", "Мята Lounge", "mus"],
+  ["2026-12-06", "16:00", "sh", "Киномарафон", "100 вопросов", "Мята Lounge", "kino"],
+  ["2026-12-06", "19:00", "sh", "Музыкальный марафон", "", "Мята Lounge", "mus"],
+  ["2026-12-07", "19:30", "sh", "#ОбоВсём", "Суперлайт. 100 вопросов", "Паб «Пинта»", "gen"],
+  ["2026-12-08", "19:30", "sh", "#ОбоВсём", "Лайт", "Мята Lounge", "gen"],
+  ["2026-12-08", "19:30", "sh", "Литература", "", "Имени Койкого", "them"],
+  ["2026-12-09", "19:30", "sh", "Угадай мелодию", "Зарубежная музыка. Лайт", "Harat's Pub", "mus"],
+  ["2026-12-09", "19:30", "sh", "#ОбоВсём", "Лайт", "Мята Lounge", "gen"],
+  ["2026-12-10", "19:30", "sh", "Видеоигры", "Саундтреки. 100 вопросов", "НиСплетни", "them"],
+  ["2026-12-11", "19:00", "sh", "Кино, мультфильмы, сериалы", "Лайт. 100 вопросов", "Терминал F", "kino"],
+  ["2026-12-11", "19:00", "sh", "Караоке-квиз", "Русские хиты", "НиСплетни", "mus"],
+  ["2026-12-12", "16:00", "sh", "Музыкальное лото", "Лайт", "Harat's Pub", "mus"],
+  ["2026-12-13", "16:00", "sh", "#ОбоВсём", "Суперлайт. 100 вопросов", "Мята Lounge", "gen"],
+  ["2026-12-13", "17:00", "sh", "Мультфильмы", "Лайт. 100 вопросов", "Имени Койкого", "kino"],
+  ["2026-12-13", "19:00", "sh", "Чисто попеть", "90-е и 00-е. Русское", "Мята Lounge", "mus"],
+  ["2026-12-14", "19:30", "sh", "Финал осеннего сезона 2026", "#ОбоВсём", "Паб «Пинта»", "gen"],
+  ["2026-12-14", "19:30", "sh", "Голодные игры", "5 фильмов", "Мята Lounge", "kino"],
+  ["2026-12-15", "19:30", "sh", "География и путешествия", "", "Мята Lounge", "them"],
+  ["2026-12-15", "19:30", "sh", "#ОбоВсём", "Суперлайт. 100 вопросов", "Имени Койкого", "gen"],
+  ["2026-12-16", "19:30", "sh", "Аниме", "Угадайка. 100 вопросов", "Harat's Pub", "kino"],
+  ["2026-12-16", "19:30", "sh", "#ОбоВсём", "", "Мята Lounge", "gen"],
+  ["2026-12-17", "19:30", "sh", "Чисто на логику", "", "Терминал F", "gen"],
+  ["2026-12-18", "19:00", "sh", "Чисто попеть", "Русское. С новогодним туром", "Терминал F", "mus"],
+  ["2026-12-19", "17:00", "sh", "#ОбоВсём", "Лото. Лайт", "Терминал F", "gen"],
+  ["2026-12-20", "16:00", "sh", "Кино, мультфильмы, сериалы", "Лайт. С новогодним туром", "Паб «Пинта»", "kino"],
+  ["2026-12-20", "19:00", "sh", "Музыка", "150 хитов. С новогодним туром", "Паб «Пинта»", "mus"],
+  ["2026-12-21", "19:30", "sh", "#ОбоВсём", "Новогодний. Суперлайт. 100 вопросов", "Паб «Пинта»", "gen"],
+  ["2026-12-22", "19:30", "sh", "#ОбоВсём", "Зимний. Лайт", "Терминал F", "gen"],
+  ["2026-12-23", "19:30", "sh", "#ОбоВсём", "Зимний. Лайт", "Терминал F", "gen"],
+  ["2026-12-24", "19:30", "sh", "Советские фильмы", "С новогодним туром", "Терминал F", "nost"],
+  ["2026-12-25", "19:00", "sh", "Чисто попеть", "С новогодним туром", "Терминал F", "mus"],
+  ["2026-12-26", "16:00", "sh", "Гарри Поттер", "Новогодний. Фильмы и книги", "Терминал F", "kino"],
+  ["2026-12-26", "19:00", "sh", "Чисто попеть", "С новогодним туром", "Мята Lounge", "mus"],
+  ["2026-12-27", "16:00", "sh", "Телеквиз", "Новогодний. Лайт", "Терминал F", "kino"],
+  ["2026-12-27", "19:00", "sh", "Музыкальное лото", "", "Терминал F", "mus"],
+  ["2026-12-28", "19:00", "sh", "#ОбоВсём", "Новогодний", "Терминал F", "gen"],
+  ["2026-12-28", "19:30", "sh", "Музыка", "150 русских хитов. С новогодним туром", "Harat's Pub", "mus"],
+  ["2026-12-29", "19:00", "sh", "Телеквиз", "Новогодний. Лайт", "Терминал F", "kino"],
+  ["2026-12-29", "19:30", "sh", "#ОбоВсём", "Новогодний", "Harat's Pub", "gen"],
+  ["2026-12-30", "19:00", "sh", "Музыка", "150 русских хитов. С новогодним туром", "Имени Койкого", "mus"],
+  ["2026-12-30", "19:00", "sh", "#ОбоВсём", "Новогодний", "Терминал F", "gen"],
+  // ВАУ квиз
+  ["2026-11-30", "19:30", "wow", "Обо всём", "Лига городов. Финал", "Юпитер 5", "gen"],
+  ["2026-12-01", "19:30", "wow", "Обо всём", "Проще некуда", "Юпитер 5", "gen"],
+  ["2026-12-02", "19:30", "wow", "Кино, музыка, сериалы", "100 вопросов", "Юпитер 5", "kino"],
+  ["2026-12-03", "19:30", "wow", "Обо всём", "Включай мозги", "Имени Койкого", "gen"],
+  ["2026-12-04", "19:00", "wow", "Угадай мелодию", "2010–2026. Микс", "НиСплетни", "mus"],
+  ["2026-12-05", "16:00", "wow", "Угадай мелодию", "100 русских хитов 00-х и 10-х", "Harat's Pub", "mus"],
+  ["2026-12-06", "18:00", "wow", "Угадай мелодию", "Русские хиты. Музыкальная рулетка", "Юпитер 5", "mus"],
+  ["2026-12-07", "19:30", "wow", "Обо всём", "100 вопросов", "Юпитер 5", "gen"],
+  ["2026-12-08", "19:30", "wow", "Назад в СССР", "Угадайка", "Юпитер 5", "nost"],
+  ["2026-12-09", "19:30", "wow", "Кино, музыка, сериалы", "100 вопросов", "Юпитер 5", "kino"],
+  ["2026-12-10", "19:30", "wow", "Обо всём", "Просто и логично", "Паб «Пинта»", "gen"],
+  ["2026-12-11", "19:00", "wow", "Угадай мелодию", "Русские припевы", "Манго Бум", "mus"],
+  ["2026-12-12", "16:00", "wow", "Угадай мелодию", "Русские хиты 00-х", "НиСплетни", "mus"],
+  ["2026-12-13", "15:30", "wow", "Кино, музыка, мультфильмы, сериалы", "Проще некуда", "Паб «Пинта»", "kino"],
+  ["2026-12-13", "19:00", "wow", "Угадай мелодию", "120 русских суперхитов", "Паб «Пинта»", "mus"],
+  ["2026-12-14", "19:30", "wow", "Обо всём", "100 вопросов", "Юпитер 5", "gen"],
+  ["2026-12-15", "19:30", "wow", "Властелин колец", "Только фильмы", "Юпитер 5", "kino"],
+  ["2026-12-15", "19:30", "wow", "ВАУ Детектив", "Новогодний", "Паб «Пинта»", "spec"],
+  ["2026-12-16", "19:30", "wow", "Кино, музыка, мультфильмы, сериалы", "Проще некуда", "Юпитер 5", "kino"],
+  ["2026-12-17", "19:30", "wow", "Обо всём", "Проще некуда", "Паб «Пинта»", "gen"],
+  ["2026-12-19", "16:00", "wow", "Угадай мелодию", "100 хитов. Микс. Проще некуда", "Harat's Pub", "mus"],
+  ["2026-12-20", "18:00", "wow", "Угадай мелодию", "100 русских хитов", "Юпитер 5", "mus"],
+  ["2026-12-21", "19:30", "wow", "Обо всём", "100 вопросов", "Юпитер 5", "gen"],
+  ["2026-12-22", "19:30", "wow", "Обо всём", "Проще некуда. Повтор игры от 17.12", "Юпитер 5", "gen"],
+  ["2026-12-22", "19:30", "wow", "Кино и музыка 90-х и 00-х", "С новогодним туром", "Паб «Пинта»", "nost"],
+  ["2026-12-23", "19:30", "wow", "Кино, музыка, мультфильмы, сериалы", "Проще некуда", "Паб «Пинта»", "kino"],
+  ["2026-12-24", "19:30", "wow", "Новогодний квест-квиз", "", "Паб «Пинта»", "spec"],
+  ["2026-12-27", "15:30", "wow", "Обо всём", "Семейный", "Паб «Пинта»", "gen"],
+  ["2026-12-27", "19:00", "wow", "Угадай мелодию", "Русские хиты. Суперлёгкая", "Паб «Пинта»", "mus"],
+  ["2026-12-28", "19:30", "wow", "Обо всём", "В картинках", "Паб «Пинта»", "gen"],
+  ["2026-12-29", "19:30", "wow", "Угадай мелодию", "ВАУ-караоке. Русское", "Манго Бум", "mus"],
+  ["2026-12-29", "19:30", "wow", "Кино и музыка СССР", "Проще некуда", "Юпитер 5", "nost"],
+  ["2026-12-30", "19:30", "wow", "Угадай мелодию", "Русские хиты. Проще некуда", "Юпитер 5", "mus"],
+  // Смузи
+  ["2026-12-01", "19:30", "sm", "Угадай аниме", "Лайт", "Свобода Бар", "kino"],
+  ["2026-12-03", "19:30", "sm", "Угадай мелодию", "Крафт. Музыкальный чемпионат", "Свобода Бар", "mus"],
+  ["2026-12-04", "19:00", "sm", "Угадай мелодию", "155 русских хитов", "Гастропарк «МЫ»", "mus"],
+  ["2026-12-05", "16:00", "sm", "Медиа-микс", "Лайт", "Свобода Бар", "kino"],
+  ["2026-12-05", "19:00", "sm", "Угадай мелодию", "Только русские хиты", "Свобода Бар", "mus"],
+  ["2026-12-06", "13:00", "sm", "Гарри Поттер и Дары смерти", "Часть 2", "Свобода Бар", "kino"],
+  ["2026-12-06", "16:00", "sm", "Обо всём", "Лайт", "Свобода Бар", "gen"],
+  ["2026-12-06", "19:00", "sm", "Караоке-квиз", "Только припевы", "Свобода Бар", "mus"],
+  ["2026-12-08", "19:30", "sm", "Угадай мелодию", "С картинками", "Свобода Бар", "mus"],
+  ["2026-12-09", "19:30", "sm", "Угадай мелодию", "Русская музыка XXI века. Музыкальный чемпионат", "Свобода Бар", "mus"],
+  ["2026-12-10", "19:30", "sm", "Музыкальный микс", "Русские хиты", "Свобода Бар", "mus"],
+  ["2026-12-11", "19:00", "sm", "Угадай мелодию", "Русские хиты 2000-х и 2010-х", "Гастропарк «МЫ»", "mus"],
+  ["2026-12-12", "16:00", "sm", "Обо всём", "", "Свобода Бар", "gen"],
+  ["2026-12-12", "19:00", "sm", "Угадай мелодию", "Русские хиты 2016–2026", "Свобода Бар", "mus"],
+  ["2026-12-13", "13:00", "sm", "Литература", "", "Свобода Бар", "them"],
+  ["2026-12-13", "16:00", "sm", "Музыкальный марафон", "Лайт. 155 русских хитов за 2 часа", "Свобода Бар", "mus"],
+  ["2026-12-13", "16:00", "sm", "Футбол", "Угадайка. Лайт", "Harat's Pub", "them"],
+  ["2026-12-13", "19:00", "sm", "Музыка СССР", "", "Свобода Бар", "nost"],
+  ["2026-12-13", "19:00", "sm", "Русский рок", "Только музыка", "Harat's Pub", "mus"],
+  ["2026-12-15", "19:30", "sm", "Сумерки. Сага", "Сумерки. Чемпионат", "Свобода Бар", "kino"],
+  ["2026-12-16", "19:30", "sm", "Угадай мелодию", "Хиты 80-х и 90-х. Музыкальный чемпионат", "Свобода Бар", "mus"],
+  ["2026-12-17", "19:30", "sm", "Танцуем и поём", "Русские хиты 2000–2026", "Свобода Бар", "mus"],
+  ["2026-12-18", "19:00", "sm", "Новогодняя солянка", "", "Свобода Бар", "gen"],
+  ["2026-12-19", "14:00", "sm", "Культовые сериалы", "", "Свобода Бар", "kino"],
+  ["2026-12-19", "18:00", "sm", "Новогодняя солянка", "", "Свобода Бар", "gen"],
+  ["2026-12-20", "13:00", "sm", "Мультфильмы", "Новогодний квиз", "Свобода Бар", "kino"],
+  ["2026-12-20", "16:00", "sm", "Советские фильмы", "Новогодний. Лайт", "Свобода Бар", "nost"],
+  ["2026-12-20", "19:00", "sm", "Обо всём", "Раздатки", "Свобода Бар", "gen"],
+  ["2026-12-22", "19:30", "sm", "Новогодний медиа-микс", "Лайт", "Свобода Бар", "kino"],
+  ["2026-12-23", "19:30", "sm", "Мега-пати", "155 русских супер-хитов. С новогодним туром", "Harat's Pub", "mus"],
+  ["2026-12-23", "19:30", "sm", "Угадай мелодию", "Риск. Русское. Музыкальный чемпионат", "Свобода Бар", "mus"],
+  ["2026-12-24", "19:30", "sm", "Музыкальное лото", "Русское", "Свобода Бар", "mus"],
+  ["2026-12-25", "19:00", "sm", "Новогодняя солянка", "", "Свобода Бар", "gen"],
+  ["2026-12-26", "14:00", "sm", "Карнавальная ночь", "", "Свобода Бар", "kino"],
+  ["2026-12-26", "18:00", "sm", "Новогодняя солянка", "", "Свобода Бар", "gen"],
+  ["2026-12-27", "13:00", "sm", "Один дома", "", "Свобода Бар", "kino"],
+  ["2026-12-27", "16:00", "sm", "Гарри Поттер", "Фильмы. С новогодним туром", "Свобода Бар", "kino"],
+  ["2026-12-27", "19:00", "sm", "Караоке-квиз", "Новогодний. Лайт", "Свобода Бар", "mus"],
+  ["2026-12-28", "19:30", "sm", "Ирония судьбы, или С лёгким паром!", "", "Свобода Бар", "kino"],
+  ["2026-12-29", "19:30", "sm", "Обо всём", "Новогодний. Лайт", "Свобода Бар", "gen"],
+  ["2026-12-30", "19:00", "sm", "Угадай мелодию", "Новогодний. Лайт", "Свобода Бар", "mus"],
+  ["2026-12-30", "19:00", "sm", "Русский рок", "Новогодний. Лайт", "Harat's Pub", "mus"],
+  // Брейнфест
+  ["2026-12-02", "19:30", "bf", "Спорт", "Брейнфест #361", "Паб «Пинта»", "them"],
+  ["2026-12-09", "19:30", "bf", "Классика", "Брейнфест #362", "Паб «Пинта»", "gen"],
+  ["2026-12-16", "19:30", "bf", "Новогодний Калейдоскоп", "Брейнфест", "Паб «Пинта»", "gen"],
 ];
 
-const FR_ORDER = {rq:0, sh:1, wow:2, sm:3, bf:4};
-const ALL_FR = () => new Set(Object.keys(FR));
-const GAME_MS = 150*60*1000; // игра идёт около 2,5 часов
-const isPast = x => x.end < Date.now();
-const MON_NOM = ["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
-const MON_GEN = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
-const MON_SHORT = ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
-const DATA = RAW.map(([ds,t,fr,game,sub,venue,type],i)=>{
-  const [y,mo,d] = ds.split("-").map(Number), m = mo-1;
-  const date = new Date(y,m,d);
-  const wd = date.getDay();
-  const ymd = y*10000 + mo*100 + d;
-  const full = game + " " + sub;
-  return {i,y,m,d,ymd,date,t,fr,game,sub,venue,type,wd,
+// ===== Вспомогательные функции =====
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const lowerFirst = (s) => s[0].toLowerCase() + s.slice(1);
+const upperFirst = (s) => s[0].toUpperCase() + s.slice(1);
+const toYmd = (date) => date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();
+const ymdLabel = (ymd) => `${ymd % 100} ${MON_SHORT[Math.floor(ymd / 100) % 100 - 1]}`;
+const daysIn = (y, m) => new Date(y, m + 1, 0).getDate();
+const isPast = (x) => x.end < Date.now();
+const toggle = (set, key) => (set.has(key) ? set.delete(key) : set.add(key));
+
+function plural(n, one, few, many) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+}
+
+function startOfToday() {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+// «Сегодня», «Завтра» или пустая строка
+function relDay(date) {
+  const diff = Math.round((date - startOfToday()) / DAY_MS);
+  if (diff === 0) return "Сегодня";
+  if (diff === 1) return "Завтра";
+  return "";
+}
+
+// Кнопка-фильтр («чип»)
+function makeChip(label, data, onClick) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip";
+  b.setAttribute("aria-pressed", "false");
+  Object.assign(b.dataset, data);
+  b.innerHTML = label;
+  b.addEventListener("click", onClick);
+  return b;
+}
+
+// ===== Подготовка данных =====
+const DATA = RAW.map(([ds, time, fr, game, sub, venue, type]) => {
+  const [y, mo, d] = ds.split("-").map(Number);
+  const [hh, mm] = time.split(":").map(Number);
+  const date = new Date(y, mo - 1, d);
+  const ymd = toYmd(date);
+  const full = `${game} ${sub}`;
+  return {
+    y, m: mo - 1, d, date, ymd, wd: date.getDay(),
+    time, fr, game, sub, venue, type,
     family: /семейн/i.test(full),
     champ: /чемпионат/i.test(full), // «Финал» сам по себе не чемпионат; «Финал чемпионата» — да
     adult: /18\+/.test(full),
-    key: ymd*10000 + parseInt(t)*100 + parseInt(t.slice(3)),
-    end: new Date(y,m,d,parseInt(t),parseInt(t.slice(3))).getTime() + GAME_MS};
-});
-
-// месяцы, за которые есть расписание
-const MONTHS = [...new Set(DATA.map(x=>x.y*100+x.m))].sort((a,b)=>a-b).map(v=>({y:Math.floor(v/100), m:v%100}));
-const daysIn = (y,m) => new Date(y,m+1,0).getDate();
-const fmtShort = x => `${x.d} ${MON_SHORT[x.m]}`;
-(function eyebrow(){
-  const f = MONTHS[0], l = MONTHS[MONTHS.length-1];
-  const txt = MONTHS.length===1 ? `${MON_NOM[f.m]} ${f.y}` : f.y===l.y ? `${MON_NOM[f.m]} — ${MON_NOM[l.m]} ${l.y}` : `${MON_NOM[f.m]} ${f.y} — ${MON_NOM[l.m]} ${l.y}`;
-  document.getElementById("eyebrow").textContent = "Ижевск · " + txt;
-})();
-const state = {fr:ALL_FR(), type:new Set(), wd:new Set(), dates:new Set(), venue:"", q:"", showPast:false};
-
-// Франшизы
-const frBox = document.getElementById("frBox");
-for (const k of Object.keys(FR)){
-  const n = DATA.filter(x=>x.fr===k).length;
-  const b = document.createElement("button");
-  b.className="fr"; b.type="button"; b.dataset.f=k; b.setAttribute("aria-pressed","true");
-  const rows = DATA.filter(x=>x.fr===k);
-  const nd = new Set(rows.map(x=>x.ymd)).size, nv = new Set(rows.map(x=>x.venue)).size;
-  const first = rows.reduce((a,x)=>x.ymd<a.ymd?x:a, rows[0]);
-  const last = rows.reduce((a,x)=>x.ymd>a.ymd?x:a, rows[0]);
-  const span = Math.round((last.date - first.date)/86400000) + 1;
-  const sub = (nd>=7 && nd===span ? "Каждый день" : `${nd} ${plural(nd,"день","дня","дней")}`) + `, ${nv} ${plural(nv,"площадка","площадки","площадок")} · до ${fmtShort(last)}`;
-  b.innerHTML = `<span class="n">${n}</span><span class="nm">${FR[k].name}</span><span class="sub">${sub}</span>`;
-  b.onclick = ()=>{
-    if (state.fr.has(k) && state.fr.size===Object.keys(FR).length){ state.fr = new Set([k]); }
-    else if (state.fr.has(k)){ state.fr.delete(k); if(!state.fr.size) state.fr=ALL_FR(); }
-    else state.fr.add(k);
-    render();
+    key: ymd * 10000 + hh * 100 + mm,
+    end: new Date(y, mo - 1, d, hh, mm).getTime() + GAME_MS,
   };
-  frBox.appendChild(b);
-}
-// Типы
-const typeBox = document.getElementById("typeBox");
-for (const k of Object.keys(TYPES)){
-  const b = document.createElement("button");
-  b.className="chip"; b.type="button"; b.dataset.t=k; b.setAttribute("aria-pressed","false");
-  b.style.setProperty("--c", `var(${TYPES[k].c})`);
-  b.innerHTML = `<span class="dot"></span>${TYPES[k].name}`;
-  b.onclick = ()=>{ toggle(state.type,k); render(); };
-  typeBox.appendChild(b);
-}
-// «Чемпионат» — не отдельный тип, а пометка: собираем все игры-чемпионаты
+}).sort((a, b) => a.key - b.key || FR_KEYS.indexOf(a.fr) - FR_KEYS.indexOf(b.fr)); // по дате и времени, затем по франшизе
+
+// Месяцы, за которые есть расписание
+const MONTHS = [...new Set(DATA.map((x) => x.y * 100 + x.m))].map((v) => ({ y: Math.floor(v / 100), m: v % 100 }));
+
+const state = {
+  fr: new Set(FR_KEYS),
+  type: new Set(),
+  wd: new Set(),
+  dates: new Set(),
+  venue: "",
+  q: "",
+  showPast: false,
+};
+
+// ===== Строка «Ижевск · ноябрь — декабрь 2026» =====
 {
-  const n = DATA.filter(x=>x.champ).length;
-  const b = document.createElement("button");
-  b.className="chip"; b.type="button"; b.dataset.t="champ"; b.setAttribute("aria-pressed","false");
-  b.style.setProperty("--c","var(--sh)");
-  b.innerHTML = `<span class="dot"></span>Чемпионат`;
-  b.title = `Игры с пометкой «чемпионат»: ${n}`;
-  b.onclick = ()=>{ toggle(state.type,"champ"); render(); };
-  typeBox.appendChild(b);
+  const f = MONTHS[0], l = MONTHS[MONTHS.length - 1];
+  let txt;
+  if (MONTHS.length === 1) txt = `${MON_NOM[f.m]} ${f.y}`;
+  else if (f.y === l.y) txt = `${MON_NOM[f.m]} — ${MON_NOM[l.m]} ${l.y}`;
+  else txt = `${MON_NOM[f.m]} ${f.y} — ${MON_NOM[l.m]} ${l.y}`;
+  $("eyebrow").textContent = `Ижевск · ${txt}`;
 }
-const typeName = k => k==="champ" ? "чемпионат" : TYPES[k].name[0].toLowerCase()+TYPES[k].name.slice(1);
-// Дни недели
-const wdBox = document.getElementById("wdBox");
-[1,2,3,4,5,6,0].forEach(k=>{
+
+// ===== Карточки франшиз =====
+for (const k of FR_KEYS) {
+  const rows = DATA.filter((x) => x.fr === k);
+  const days = new Set(rows.map((x) => x.ymd)).size;
+  const venues = new Set(rows.map((x) => x.venue)).size;
+  const first = rows[0], last = rows[rows.length - 1];
+  const span = Math.round((last.date - first.date) / DAY_MS) + 1;
+  const daysText = days >= 7 && days === span ? "Каждый день" : `${days} ${plural(days, "день", "дня", "дней")}`;
+  const sub = `${daysText}, ${venues} ${plural(venues, "площадка", "площадки", "площадок")} · до ${ymdLabel(last.ymd)}`;
+
   const b = document.createElement("button");
-  b.className="chip"; b.type="button"; b.dataset.w=k; b.setAttribute("aria-pressed","false");
-  b.textContent = WD[k];
-  b.onclick = ()=>{ toggle(state.wd,k); render(); };
-  wdBox.appendChild(b);
+  b.type = "button";
+  b.className = "fr";
+  b.dataset.f = k;
+  b.innerHTML = `<span class="n"></span><span class="nm">${FR[k]}</span><span class="sub">${sub}</span>`;
+  b.addEventListener("click", () => {
+    const all = state.fr.size === FR_KEYS.length;
+    if (all) state.fr = new Set([k]); // первое нажатие — только эта франшиза
+    else toggle(state.fr, k);
+    if (!state.fr.size) state.fr = new Set(FR_KEYS);
+    render();
+  });
+  $("frBox").appendChild(b);
+}
+$("frReset").addEventListener("click", () => {
+  state.fr = new Set(FR_KEYS);
+  render();
 });
-// Площадки
-const venueSel = document.getElementById("venue");
-const venues = {};
-DATA.forEach(x=>venues[x.venue]=(venues[x.venue]||0)+1);
-Object.keys(venues).sort((a,b)=>venues[b]-venues[a]).forEach(v=>{
-  const o=document.createElement("option"); o.value=v; o.textContent=`${v} (${venues[v]})`; venueSel.appendChild(o);
+
+// ===== Типы игр =====
+for (const [k, t] of [...Object.entries(TYPES), ["champ", CHAMP]]) {
+  const b = makeChip(`<span class="dot"></span>${t.name}`, { t: k }, () => {
+    toggle(state.type, k);
+    render();
+  });
+  b.style.setProperty("--c", `var(${t.color})`);
+  $("typeBox").appendChild(b);
+}
+const typeName = (k) => lowerFirst(k === "champ" ? CHAMP.name : TYPES[k].name);
+
+// ===== Дни недели =====
+for (const k of WD_ORDER) {
+  $("wdBox").appendChild(makeChip(WD[k], { w: k }, () => {
+    toggle(state.wd, k);
+    render();
+  }));
+}
+
+// ===== Площадки: по убыванию числа игр =====
+{
+  const count = {};
+  for (const x of DATA) count[x.venue] = (count[x.venue] || 0) + 1;
+  for (const v of Object.keys(count).sort((a, b) => count[b] - count[a])) {
+    const o = document.createElement("option");
+    o.value = v;
+    o.textContent = `${v} (${count[v]})`;
+    $("venue").appendChild(o);
+  }
+}
+$("venue").addEventListener("change", (e) => {
+  state.venue = e.target.value;
+  render();
 });
-venueSel.onchange = ()=>{state.venue=venueSel.value; render();};
-document.getElementById("q").oninput = e=>{state.q=e.target.value.trim().toLowerCase(); render();};
-function resetAll(){
-  Object.assign(state,{type:new Set(),wd:new Set(),dates:new Set(),venue:"",q:"",showPast:false});
-  venueSel.value=""; document.getElementById("q").value="";
+
+// ===== Поиск =====
+$("q").addEventListener("input", (e) => {
+  state.q = e.target.value.trim().toLowerCase();
+  render();
+});
+
+// ===== Прошедшие игры =====
+function togglePast() {
+  state.showPast = !state.showPast;
   render();
 }
-document.getElementById("frReset").onclick = ()=>{ state.fr = ALL_FR(); render(); };
-document.getElementById("reset").onclick = resetAll;
-document.getElementById("reset2").onclick = resetAll;
-const pastBtn = document.getElementById("pastBtn");
-function togglePast(){ state.showPast = !state.showPast; render(); }
-pastBtn.onclick = togglePast;
+$("pastBtn").addEventListener("click", togglePast);
+// ссылки «показать» в счётчике и в пустом списке появляются при отрисовке
+document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-action='show-past']")) togglePast();
+});
 
-// Сворачиваемые блоки «Франшизы» и «Фильтры»: вся полоса нажимается, кроме кнопки «Сбросить»
-function collapsible(barId, toggleId, bodyId, storeKey){
-  const bar = document.getElementById(barId), btn = document.getElementById(toggleId), body = document.getElementById(bodyId);
-  function set(open, save){
-    body.hidden = !open; btn.setAttribute("aria-expanded", open); bar.classList.toggle("open", open);
-    if (save) { try { localStorage.setItem(storeKey, open ? "1" : "0"); } catch(e){} }
-  }
+// ===== Сброс фильтров (франшизы не трогает) =====
+function resetFilters() {
+  Object.assign(state, { type: new Set(), wd: new Set(), dates: new Set(), venue: "", q: "", showPast: false });
+  $("venue").value = "";
+  $("q").value = "";
+  render();
+}
+$("fReset").addEventListener("click", resetFilters);
+$("resetAll").addEventListener("click", resetFilters);
+
+// ===== Сворачиваемые блоки: вся полоса нажимается, кроме «Сбросить» =====
+function collapsible(barId, titleId, bodyId, storeKey) {
+  const bar = $(barId), title = $(titleId), body = $(bodyId);
+  const set = (open, save) => {
+    body.hidden = !open;
+    title.setAttribute("aria-expanded", open);
+    bar.classList.toggle("open", open);
+    if (save) {
+      try { localStorage.setItem(storeKey, open ? "1" : "0"); } catch (e) {}
+    }
+  };
   let saved = null;
-  try { saved = localStorage.getItem(storeKey); } catch(e){}
-  const isPhone = window.matchMedia("(max-width:640px)").matches;
-  set(saved===null ? !isPhone : saved==="1", false);
-  bar.addEventListener("click", e=>{ if (e.target.closest(".reset")) return; set(body.hidden, true); });
+  try { saved = localStorage.getItem(storeKey); } catch (e) {}
+  const isPhone = window.matchMedia("(max-width: 640px)").matches;
+  set(saved === null ? !isPhone : saved === "1", false); // на телефоне по умолчанию свёрнуты
+  bar.addEventListener("click", (e) => {
+    if (!e.target.closest(".reset")) set(body.hidden, true);
+  });
 }
 collapsible("frBar", "frToggle", "frBox", "franchisesOpen");
-collapsible("fbar", "fToggle", "controls", "filtersOpen");
+collapsible("fBar", "fToggle", "controls", "filtersOpen");
 
-function activeFilters(){
+// ===== Календарь =====
+const calBtn = $("calBtn"), calPop = $("calPop"), calGrid = $("calGrid");
+
+// открывается на текущем месяце или на ближайшем, за который есть расписание
+let calIdx = (() => {
+  const now = new Date(), cur = now.getFullYear() * 100 + now.getMonth();
+  const i = MONTHS.findIndex((o) => o.y * 100 + o.m >= cur);
+  return i < 0 ? MONTHS.length - 1 : i;
+})();
+
+function buildCal() {
+  const { y, m } = MONTHS[calIdx];
+  $("calTitle").textContent = `${upperFirst(MON_NOM[m])} ${y}`;
+  $("calPrev").disabled = calIdx === 0;
+  $("calNext").disabled = calIdx === MONTHS.length - 1;
+  const today = toYmd(new Date());
+  const lead = (new Date(y, m, 1).getDay() + 6) % 7; // пустые клетки до 1-го числа
+  let h = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"].map((w, i) => `<span class="h ${i > 4 ? "we" : ""}">${w}</span>`).join("");
+  h += "<span></span>".repeat(lead);
+  for (let d = 1; d <= daysIn(y, m); d++) {
+    const ymd = y * 10000 + (m + 1) * 100 + d;
+    h += `<button class="cal-day ${ymd === today ? "today" : ""}" type="button" data-ymd="${ymd}" aria-pressed="false"><span class="dn">${d}</span><span class="dc"></span></button>`;
+  }
+  calGrid.innerHTML = h;
+}
+
+function updateCal() {
+  // число игр в каждый день с учётом всех фильтров, кроме даты и прошедших
+  const count = {}, upcoming = {};
+  for (const x of DATA) {
+    if (passes(x, { ignoreDate: true, ignorePast: true })) count[x.ymd] = (count[x.ymd] || 0) + 1;
+    if (!isPast(x)) upcoming[x.ymd] = true;
+  }
+  const monGen = MON_GEN[MONTHS[calIdx].m];
+  for (const b of calGrid.querySelectorAll(".cal-day")) {
+    const ymd = +b.dataset.ymd, n = count[ymd] || 0;
+    b.setAttribute("aria-pressed", state.dates.has(ymd));
+    b.classList.toggle("zero", !n);
+    b.classList.toggle("past", !upcoming[ymd]);
+    b.querySelector(".dc").textContent = n || "·";
+    b.setAttribute("aria-label", `${ymd % 100} ${monGen}, игр: ${n}${upcoming[ymd] ? "" : ", прошли"}`);
+  }
+  $("calLabel").textContent = calLabel();
+  calBtn.setAttribute("aria-pressed", state.dates.size > 0 && !isWeekSel());
+}
+
+function openCal(open) {
+  calPop.hidden = !open;
+  calBtn.setAttribute("aria-expanded", open);
+  if (open) (calGrid.querySelector('.cal-day[aria-pressed="true"]') || calGrid.querySelector(".cal-day")).focus();
+}
+
+function shiftMonth(step) {
+  calIdx = Math.min(Math.max(calIdx + step, 0), MONTHS.length - 1);
+  buildCal();
+  updateCal();
+}
+
+calBtn.addEventListener("click", () => openCal(calPop.hidden));
+$("calPrev").addEventListener("click", () => shiftMonth(-1));
+$("calNext").addEventListener("click", () => shiftMonth(1));
+calGrid.addEventListener("click", (e) => {
+  const b = e.target.closest(".cal-day");
+  if (!b) return;
+  toggle(state.dates, +b.dataset.ymd);
+  render();
+});
+$("calClear").addEventListener("click", () => {
+  state.dates.clear();
+  render();
+});
+$("calDone").addEventListener("click", () => {
+  openCal(false);
+  calBtn.focus();
+});
+document.addEventListener("click", (e) => {
+  if (!calPop.hidden && !e.target.closest(".cal-wrap")) openCal(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !calPop.hidden) {
+    openCal(false);
+    calBtn.focus();
+  }
+});
+
+// «Эта неделя» — с сегодняшнего дня по воскресенье
+function weekDates() {
+  const d = startOfToday();
+  const left = (7 - d.getDay()) % 7; // дней до воскресенья
+  const out = [];
+  for (let i = 0; i <= left; i++) out.push(toYmd(new Date(d.getFullYear(), d.getMonth(), d.getDate() + i)));
+  return out;
+}
+function isWeekSel() {
+  const w = weekDates();
+  return state.dates.size === w.length && w.every((v) => state.dates.has(v));
+}
+$("weekBtn").addEventListener("click", () => {
+  state.dates = isWeekSel() ? new Set() : new Set(weekDates());
+  render();
+});
+
+// Подпись на кнопке календаря
+function calLabel() {
+  const ds = [...state.dates].sort((a, b) => a - b);
+  if (!ds.length) return "Все даты";
+  if (isWeekSel() && ds.length > 1) return `${ymdLabel(ds[0])} — ${ymdLabel(ds[ds.length - 1])}`;
+  if (ds.length > 3) return `${ds.length} ${plural(ds.length, "дата", "даты", "дат")}`;
+  // «8, 9 окт» или «31 окт, 1 ноя»
+  const groups = [];
+  for (const v of ds) {
+    const m = Math.floor(v / 100) % 100 - 1, last = groups[groups.length - 1];
+    if (last && last.m === m) last.days.push(v % 100);
+    else groups.push({ m, days: [v % 100] });
+  }
+  return groups.map((g) => `${g.days.join(", ")} ${MON_SHORT[g.m]}`).join(", ");
+}
+
+// ===== Фильтрация =====
+function passes(x, { ignoreDate = false, ignorePast = false } = {}) {
+  // прошедшие видны, если включён переключатель или их дата выбрана в календаре
+  const pastOk = ignorePast || state.showPast || !isPast(x) || (!ignoreDate && state.dates.has(x.ymd));
+  return pastOk
+    && state.fr.has(x.fr)
+    && (!state.type.size || state.type.has(x.type) || (state.type.has("champ") && x.champ))
+    && (!state.wd.size || state.wd.has(x.wd))
+    && (ignoreDate || !state.dates.size || state.dates.has(x.ymd))
+    && (!state.venue || x.venue === state.venue)
+    && (!state.q || `${x.game} ${x.sub} ${x.venue}`.toLowerCase().includes(state.q));
+}
+
+// Сводка выбранных фильтров для свёрнутой полосы
+function activeFilters() {
   const parts = [];
   if (state.type.size) parts.push([...state.type].map(typeName).join(", "));
   if (state.dates.size) parts.push(isWeekSel() ? "эта неделя" : calLabel());
-  if (state.wd.size) parts.push([1,2,3,4,5,6,0].filter(k=>state.wd.has(k)).map(k=>WD[k]).join(", "));
+  if (state.wd.size) parts.push(WD_ORDER.filter((k) => state.wd.has(k)).map((k) => WD[k]).join(", "));
   if (state.venue) parts.push(state.venue);
-  if (state.q) parts.push("«"+state.q+"»");
+  if (state.q) parts.push(`«${state.q}»`);
   if (state.showPast) parts.push("с прошедшими");
   return parts;
 }
-// Календарь
-function toggle(set,k){ set.has(k) ? set.delete(k) : set.add(k); }
-const calBtn=document.getElementById("calBtn"), calPop=document.getElementById("calPop"), calGrid=document.getElementById("calGrid");
-// календарь открывается на текущем месяце (или на ближайшем, за который есть расписание)
-let calIdx = (()=>{ const n=new Date(), v=n.getFullYear()*100+n.getMonth();
-  const i = MONTHS.findIndex(o=>o.y*100+o.m>=v); return i<0 ? MONTHS.length-1 : i; })();
-function buildCal(){
-  const {y,m} = MONTHS[calIdx];
-  document.getElementById("calTitle").textContent = MON_NOM[m][0].toUpperCase()+MON_NOM[m].slice(1)+" "+y;
-  document.getElementById("calPrev").disabled = calIdx===0;
-  document.getElementById("calNext").disabled = calIdx===MONTHS.length-1;
-  let h="";
-  ["пн","вт","ср","чт","пт","сб","вс"].forEach((w,i)=>h+=`<span class="h ${i>4?"we":""}">${w}</span>`);
-  const lead=(new Date(y,m,1).getDay()+6)%7;
-  for(let i=0;i<lead;i++) h+="<span></span>";
-  const now=new Date(), todayYmd=now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate();
-  for(let d=1;d<=daysIn(y,m);d++){ const ymd=y*10000+(m+1)*100+d;
-    h+=`<button type="button" class="cal-day ${ymd===todayYmd?"today":""}" data-ymd="${ymd}" aria-pressed="false"><span class="dn">${d}</span><span class="dc"></span></button>`; }
-  calGrid.innerHTML=h;
-}
-buildCal();
-document.getElementById("calPrev").onclick=()=>{ if(calIdx>0){calIdx--; buildCal(); updateCal();} };
-document.getElementById("calNext").onclick=()=>{ if(calIdx<MONTHS.length-1){calIdx++; buildCal(); updateCal();} };
-calGrid.addEventListener("click",e=>{
-  const b=e.target.closest(".cal-day"); if(!b) return;
-  toggle(state.dates,+b.dataset.ymd); render();
-});
-function openCal(open){
-  calPop.hidden=!open; calBtn.setAttribute("aria-expanded",open);
-  if(open) (calGrid.querySelector('.cal-day[aria-pressed="true"]')||calGrid.querySelector(".cal-day")).focus();
-}
-calBtn.onclick=()=>openCal(calPop.hidden);
-document.getElementById("calDone").onclick=()=>{openCal(false);calBtn.focus();};
-document.getElementById("calClear").onclick=()=>{state.dates.clear();render();};
-document.addEventListener("click",e=>{ if(!calPop.hidden && !e.target.closest(".cal-wrap")) openCal(false); });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !calPop.hidden){openCal(false);calBtn.focus();} });
-// «Эта неделя» — с сегодняшнего дня по воскресенье
-function weekDates(){
-  const now = new Date(), d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const left = (7 - d.getDay()) % 7; // сколько дней до воскресенья
-  const out = [];
-  for (let i=0;i<=left;i++){ const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()+i);
-    out.push(x.getFullYear()*10000 + (x.getMonth()+1)*100 + x.getDate()); }
-  return out;
-}
-function isWeekSel(){
-  const w = weekDates();
-  return state.dates.size===w.length && w.every(v=>state.dates.has(v));
-}
-const weekBtn = document.getElementById("weekBtn");
-weekBtn.onclick = ()=>{ state.dates = isWeekSel() ? new Set() : new Set(weekDates()); render(); };
-function calLabel(){
-  const ds=[...state.dates].sort((a,b)=>a-b);
-  if(!ds.length) return "Все даты";
-  if(isWeekSel() && ds.length>1){
-    const f=ds[0], l=ds[ds.length-1], dm=v=>(v%100)+" "+MON_SHORT[Math.floor(v/100)%100-1];
-    return dm(f)+" — "+dm(l);
+
+// ===== Отрисовка =====
+function renderControls() {
+  for (const b of document.querySelectorAll(".fr")) {
+    const k = b.dataset.f;
+    b.setAttribute("aria-pressed", state.fr.has(k));
+    b.querySelector(".n").textContent = DATA.filter((x) => x.fr === k && (state.showPast || !isPast(x))).length;
   }
-  if(ds.length<=3){
-    // «8, 9 окт» или «31 окт, 1 ноя»
-    const groups=[]; ds.forEach(v=>{ const m=Math.floor(v/100)%100-1, d=v%100;
-      const g=groups[groups.length-1]; if(g&&g.m===m) g.d.push(d); else groups.push({m,d:[d]}); });
-    return groups.map(g=>g.d.join(", ")+" "+MON_SHORT[g.m]).join(", ");
-  }
-  return `${ds.length} ${plural(ds.length,"дата","даты","дат")}`;
-}
-function updateCal(){
-  // считаем игры по дням с учётом всех фильтров, кроме даты
-  const cnt={}, upcoming={};
-  DATA.forEach(x=>{ if(passes(x,true,true)){ cnt[x.ymd]=(cnt[x.ymd]||0)+1; } if(!isPast(x)) upcoming[x.ymd]=1; });
-  const MG = MON_GEN[MONTHS[calIdx].m];
-  calGrid.querySelectorAll(".cal-day").forEach(b=>{
-    const ymd=+b.dataset.ymd, d=ymd%100, n=cnt[ymd]||0;
-    b.setAttribute("aria-pressed",state.dates.has(ymd));
-    b.classList.toggle("zero",!n);
-    b.classList.toggle("past",!upcoming[ymd]);
-    b.querySelector(".dc").textContent=n||"·";
-    b.setAttribute("aria-label",`${d} ${MG}, игр: ${n}${upcoming[ymd]?"":", прошли"}`);
-  });
-  document.getElementById("calLabel").textContent=calLabel();
-  calBtn.setAttribute("aria-pressed",state.dates.size>0 && !isWeekSel());
-}
-
-
-const esc = s => s.replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-// всегда по дате и времени, внутри одного времени — по франшизе
-function cmp(a,b){ return a.key-b.key || FR_ORDER[a.fr]-FR_ORDER[b.fr]; }
-
-function passes(x,ignoreDate,ignorePast){
-  // прошедшие видны, если включён переключатель или эта дата выбрана в календаре
-  const pastOk = ignorePast || state.showPast || !isPast(x) || (!ignoreDate && state.dates.has(x.ymd));
-  return pastOk && state.fr.has(x.fr) &&
-    (!state.type.size || state.type.has(x.type) || (state.type.has("champ") && x.champ)) &&
-    (!state.wd.size || state.wd.has(x.wd)) &&
-    (ignoreDate || !state.dates.size || state.dates.has(x.ymd)) &&
-    (!state.venue || x.venue===state.venue) &&
-    (!state.q || (x.game+" "+x.sub+" "+x.venue).toLowerCase().includes(state.q));
-}
-function render(){
-  document.querySelectorAll(".fr").forEach(b=>b.setAttribute("aria-pressed", state.fr.has(b.dataset.f)));
-  document.querySelectorAll("#typeBox .chip").forEach(b=>b.setAttribute("aria-pressed", state.type.has(b.dataset.t)));
-  document.querySelectorAll("#wdBox .chip").forEach(b=>b.setAttribute("aria-pressed", state.wd.has(+b.dataset.w)));
-
+  for (const b of document.querySelectorAll("#typeBox .chip")) b.setAttribute("aria-pressed", state.type.has(b.dataset.t));
+  for (const b of document.querySelectorAll("#wdBox .chip")) b.setAttribute("aria-pressed", state.wd.has(+b.dataset.w));
+  $("pastBtn").setAttribute("aria-pressed", state.showPast);
+  $("weekBtn").setAttribute("aria-pressed", isWeekSel());
   updateCal();
-  pastBtn.setAttribute("aria-pressed", state.showPast);
-  weekBtn.setAttribute("aria-pressed", isWeekSel());
-  document.querySelectorAll(".fr").forEach(b=>{
-    const k=b.dataset.f;
-    b.querySelector(".n").textContent = DATA.filter(x=>x.fr===k && (state.showPast || !isPast(x))).length;
-  });
-  const allFr = state.fr.size === Object.keys(FR).length;
-  document.getElementById("frSum").textContent = allFr ? "" : "Выбрано: " + Object.keys(FR).filter(k=>state.fr.has(k)).map(k=>FR[k].name).join(", ");
-  document.getElementById("frReset").hidden = allFr;
+
+  const allFr = state.fr.size === FR_KEYS.length;
+  $("frSum").textContent = allFr ? "" : `Выбрано: ${FR_KEYS.filter((k) => state.fr.has(k)).map((k) => FR[k]).join(", ")}`;
+  $("frReset").hidden = allFr;
+
   const act = activeFilters();
-  const fc = document.getElementById("fCount");
-  fc.hidden = !act.length; fc.textContent = act.length;
-  document.getElementById("fSum").textContent = act.join(" · ");
-  document.getElementById("reset2").hidden = !act.length;
-  document.getElementById("tbl").classList.add("bydate");
-  const list = DATA.filter(x=>passes(x)).sort(cmp);
-  const perDay = {}; list.forEach(x=>perDay[x.ymd]=(perDay[x.ymd]||0)+1);
+  $("fCount").hidden = !act.length;
+  $("fCount").textContent = act.length;
+  $("fSum").textContent = act.join(" · ");
+  $("fReset").hidden = !act.length;
+}
 
-  const tb = document.getElementById("rows");
-  let prevDay = null, html = "";
-  for (const x of list){
-    const byDate = true;
-    const repeat = byDate && x.ymd===prevDay;
-    const newday = byDate && x.ymd!==prevDay;
-    prevDay = x.ymd;
-    const we = x.wd===0||x.wd===6;
-    const past = isPast(x);
-    const rel = relDay(x.date);
-    const tags = [x.family?'<span class="tag">семейная</span>':"", x.champ?'<span class="tag">чемпионат</span>':"", x.adult?'<span class="tag">18+</span>':"", past?'<span class="tag done">прошла</span>':""].join("");
-    if (newday) html += `<tr class="dayrow"><td colspan="5" class="${rel==="Сегодня"?"today":we?"we":""}">${rel?rel+", "+WD_FULL[x.wd].toLowerCase():WD_FULL[x.wd]}, ${x.d} ${MON_GEN[x.m]}<span>${perDay[x.ymd]} ${plural(perDay[x.ymd],"игра","игры","игр")}</span></td></tr>`;
-    html += `<tr class="${repeat?"repeat":""} ${newday?"newday":""} ${past?"past":""}">
-      <td class="date"><span class="d">${fmtShort(x)}</span><span class="wd ${rel==="Сегодня"?"today":we?"we":""}">${rel==="Сегодня"?"сегодня":rel==="Завтра"?"завтра":WD[x.wd]}</span><span class="tm">${x.t}</span></td>
-      <td class="frc"><span class="fb ${x.fr}">${FR[x.fr].name}</span></td>
-      <td class="game"><span class="t">${esc(x.game)}</span>${tags?`<span class="tags">${tags}</span>`:""}${x.sub?`<div class="s">${esc(x.sub)}</div>`:""}</td>
+function gameRow(x, newDay) {
+  const rel = relDay(x.date);
+  const dayClass = rel === "Сегодня" ? "today" : x.wd === 0 || x.wd === 6 ? "we" : "";
+  const dayShort = rel ? lowerFirst(rel) : WD[x.wd];
+  const past = isPast(x);
+  const tags = [
+    x.family && "семейная",
+    x.champ && "чемпионат",
+    x.adult && "18+",
+  ].filter(Boolean).map((t) => `<span class="tag">${t}</span>`).join("")
+    + (past ? '<span class="tag done">прошла</span>' : "");
+  const classes = [newDay ? "newday" : "repeat", past && "past"].filter(Boolean).join(" ");
+  return `<tr class="${classes}">
+      <td class="date"><span class="d">${ymdLabel(x.ymd)}</span><span class="wd ${dayClass}">${dayShort}</span><span class="tm">${x.time}</span></td>
+      <td class="frc"><span class="fb ${x.fr}">${FR[x.fr]}</span></td>
+      <td class="game"><span class="t">${esc(x.game)}</span>${tags ? `<span class="tags">${tags}</span>` : ""}${x.sub ? `<div class="s">${esc(x.sub)}</div>` : ""}</td>
       <td class="venue">${esc(x.venue)}</td>
-      <td class="typec"><span class="type" style="--c:var(${TYPES[x.type].c})"><span class="dot"></span>${TYPES[x.type].name}</span></td>
+      <td class="typec"><span class="type" style="--c: var(${TYPES[x.type].color})"><span class="dot"></span>${TYPES[x.type].name}</span></td>
     </tr>`;
-  }
-  tb.innerHTML = html;
-  const hiddenPast = state.showPast ? 0 : DATA.filter(x=>isPast(x) && passes(x,false,true) && !passes(x)).length;
-  const pi = document.getElementById("pastInfo");
-  pi.innerHTML = hiddenPast ? ` · ${hiddenPast} ${plural(hiddenPast,"прошедшая скрыта","прошедшие скрыты","прошедших скрыто")} <button class="linkbtn" type="button" id="pastShow">показать</button>` : "";
-  if (hiddenPast) document.getElementById("pastShow").onclick = togglePast;
-  const empty = document.getElementById("empty");
-  empty.hidden = list.length>0;
-  if (!list.length) empty.innerHTML = hiddenPast
-    ? `Подходящие игры уже прошли. <button class="linkbtn" type="button" id="emptyPast">Показать прошедшие</button>`
-    : "Нет игр под эти фильтры. Попробуйте сбросить часть условий.";
-  const ep = document.getElementById("emptyPast"); if (ep) ep.onclick = togglePast;
-  document.getElementById("shown").textContent = list.length;
-  document.getElementById("total").textContent = DATA.length;
-  const days = new Set(list.map(x=>x.ymd)).size;
-  document.getElementById("daysInfo").textContent = list.length ? `${days} ${plural(days,"день","дня","дней")} с играми` : "";
 }
-function relDay(date){
-  const now = new Date(), t = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const diff = Math.round((date.getTime() - t) / 86400000);
-  return diff===0 ? "Сегодня" : diff===1 ? "Завтра" : "";
-}
-// раз в минуту проверяем, не закончилась ли какая-нибудь игра
-let lastPast = DATA.filter(isPast).length;
-setInterval(()=>{ const n = DATA.filter(isPast).length; if (n!==lastPast){ lastPast=n; render(); } }, 60000);
-function plural(n,a,b,c){const m=n%10,h=n%100; if(m===1&&h!==11)return a; if(m>=2&&m<=4&&(h<12||h>14))return b; return c;}
-render();
-</script>
 
+// Заголовок дня (виден только на телефоне)
+function dayRow(x, count) {
+  const rel = relDay(x.date);
+  const cls = rel === "Сегодня" ? "today" : x.wd === 0 || x.wd === 6 ? "we" : "";
+  const title = rel ? `${rel}, ${lowerFirst(WD_FULL[x.wd])}` : WD_FULL[x.wd];
+  return `<tr class="dayrow"><td colspan="5" class="${cls}">${title}, ${x.d} ${MON_GEN[x.m]}<span>${count} ${plural(count, "игра", "игры", "игр")}</span></td></tr>`;
+}
+
+function renderRows(list) {
+  const perDay = {};
+  for (const x of list) perDay[x.ymd] = (perDay[x.ymd] || 0) + 1;
+  let html = "", prev = null;
+  for (const x of list) {
+    const newDay = x.ymd !== prev;
+    if (newDay) html += dayRow(x, perDay[x.ymd]);
+    html += gameRow(x, newDay);
+    prev = x.ymd;
+  }
+  $("rows").innerHTML = html;
+}
+
+function renderMeta(list) {
+  const hiddenPast = state.showPast ? 0 : DATA.filter((x) => isPast(x) && !passes(x) && passes(x, { ignorePast: true })).length;
+  const showLink = (text) => `<button class="linkbtn" type="button" data-action="show-past">${text}</button>`;
+  $("pastInfo").innerHTML = hiddenPast
+    ? ` · ${hiddenPast} ${plural(hiddenPast, "прошедшая скрыта", "прошедшие скрыты", "прошедших скрыто")} ${showLink("показать")}`
+    : "";
+
+  $("empty").hidden = list.length > 0;
+  if (!list.length) {
+    $("empty").innerHTML = hiddenPast
+      ? `Подходящие игры уже прошли. ${showLink("Показать прошедшие")}`
+      : "Нет игр под эти фильтры. Попробуйте сбросить часть условий.";
+  }
+
+  const days = new Set(list.map((x) => x.ymd)).size;
+  $("shown").textContent = list.length;
+  $("total").textContent = DATA.length;
+  $("daysInfo").textContent = list.length ? `${days} ${plural(days, "день", "дня", "дней")} с играми` : "";
+}
+
+function render() {
+  const list = DATA.filter((x) => passes(x));
+  renderControls();
+  renderRows(list);
+  renderMeta(list);
+}
+
+// ===== Запуск =====
+buildCal();
+render();
+
+// раз в минуту проверяем, не закончилась ли какая-нибудь игра
+let pastCount = DATA.filter(isPast).length;
+setInterval(() => {
+  const n = DATA.filter(isPast).length;
+  if (n !== pastCount) {
+    pastCount = n;
+    render();
+  }
+}, 60 * 1000);
+</script>
 </body>
 </html>
